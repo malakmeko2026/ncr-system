@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% blocktrans %}User {{ edit_user.username }}{% endblocktrans %} - {% trans "Settings" %} - {% trans "NCR" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <a href="{% url 'settings:permissions' %}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i> {% trans "Back to Permissions" %}
+        </a>
+        <h4 class="fw-bold d-inline ms-2">
+            <i class="bi bi-person-gear"></i> {{ edit_user.get_full_name|default:edit_user.username }}
+        </h4>
+        <span class="badge bg-info fs-6 ms-1">{{ edit_user.role.display_name|default:"-" }}</span>
+        {% if edit_user.is_staff %}
+        <span class="badge bg-warning ms-1">{% trans "Staff" %}</span>
+        {% endif %}
+        {% if edit_user.is_active %}
+        <span class="badge bg-success ms-1">{% trans "Active" %}</span>
+        {% else %}
+        <span class="badge bg-secondary ms-1">{% trans "Inactive" %}</span>
+        {% endif %}
+    </div>
+</div>
+
+<form method="post" action="{% url 'settings:user_detail' edit_user.pk %}">
+    {% csrf_token %}
+
+    <div class="row g-4">
+
+        <!-- Profile Column -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white border-0 pt-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-person"></i> {% trans "Profile" %}</h5>
+                    <small class="text-muted">{% trans "User account details" %}</small>
+                </div>
+                <div class="card-body">
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Username" %}</label>
+                            <input type="text" class="form-control form-control-sm" value="{{ edit_user.username }}" disabled>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Email" %}</label>
+                            <input type="email" name="email" value="{{ edit_user.email }}" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "First Name" %}</label>
+                            <input type="text" name="first_name" value="{{ edit_user.first_name }}" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Last Name" %}</label>
+                            <input type="text" name="last_name" value="{{ edit_user.last_name }}" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Role" %}</label>
+                            <select name="role" class="form-select form-select-sm">
+                                <option value="">---</option>
+                                {% for role in roles %}
+                                <option value="{{ role.code }}" {% if edit_user.role and edit_user.role.code == role.code %}selected{% endif %}>{{ role.display_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Phone" %}</label>
+                            <input type="text" name="phone" value="{{ edit_user.phone }}" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Department" %}</label>
+                            <input type="text" name="department" value="{{ edit_user.department }}" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "New Password" %}</label>
+                            <input type="password" name="password" class="form-control form-control-sm" placeholder="{% trans 'Leave blank to keep' %}">
+                            <small class="text-muted">{% trans "Leave blank to keep current" %}</small>
+                        </div>
+                        <div class="col-12">
+                            <hr class="my-1">
+                            <div class="d-flex gap-4">
+                                <div class="form-check form-switch">
+                                    <input type="checkbox" name="is_staff" class="form-check-input" id="editUserIsStaff" {% if edit_user.is_staff %}checked{% endif %}>
+                                    <label class="form-check-label small" for="editUserIsStaff">{% trans "Staff Status" %}</label>
+                                </div>
+                            </div>
+                            <small class="text-muted d-block mt-1">{% trans "Staff users bypass all permission restrictions" %}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Approval Permissions Column -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white border-0 pt-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-check2-square"></i> {% trans "Quality Approval Permissions" %}</h5>
+                    <small class="text-muted">{% trans "Override role-based approval permissions for this user" %}</small>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="form-check mb-2">
+                            <input type="checkbox" name="can_approve_quality" class="form-check-input" id="canApproveQuality" {% if edit_user.can_approve_quality %}checked{% endif %}>
+                            <label class="form-check-label small" for="canApproveQuality">{% trans "Can Approve Quality Manager" %}</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input type="checkbox" name="can_approve_project" class="form-check-input" id="canApproveProject" {% if edit_user.can_approve_project %}checked{% endif %}>
+                            <label class="form-check-label small" for="canApproveProject">{% trans "Can Approve Project Manager" %}</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input type="checkbox" name="can_approve_direct" class="form-check-input" id="canApproveDirect" {% if edit_user.can_approve_direct %}checked{% endif %}>
+                            <label class="form-check-label small" for="canApproveDirect">{% trans "Can Approve Direct Manager" %}</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input type="checkbox" name="can_edit_quality_details" class="form-check-input" id="canEditQualityDetails" {% if edit_user.can_edit_quality_details %}checked{% endif %}>
+                            <label class="form-check-label small" for="canEditQualityDetails">{% trans "Can Edit Quality Details" %}</label>
+                        </div>
+                    </div>
+                    <hr>
+                    <h6 class="fw-semibold"><i class="bi bi-info-circle"></i> {% trans "User Info" %}</h6>
+                    <div class="small text-muted">
+                        <div class="d-flex justify-content-between py-1">
+                            <span>{% trans "Date Joined" %}</span>
+                            <span>{{ edit_user.date_joined|date:"Y-m-d H:i" }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between py-1">
+                            <span>{% trans "Last Login" %}</span>
+                            <span>{{ edit_user.last_login|date:"Y-m-d H:i"|default:"-" }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between py-1">
+                            <span>{% trans "Groups" %}</span>
+                            <span>{{ edit_user.groups.count }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-4 text-end">
+        <a href="{% url 'settings:permissions' %}" class="btn btn-outline-secondary btn-sm me-2">
+            <i class="bi bi-x-lg"></i> {% trans "Cancel" %}
+        </a>
+        <button type="submit" class="btn btn-primary btn-sm">
+            <i class="bi bi-check-lg"></i> {% trans "Save Changes" %}
+        </button>
+    </div>
+</form>
+{% endblock %}

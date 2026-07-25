@@ -1,0 +1,297 @@
+:root {
+    --primary-color: #0D6EFD;
+    --sidebar-width: 250px;
+    --bg-main: #F5F6FA;
+    --text-main: #333;
+    --card-bg: #FFFFFF;
+    --card-header-bg: #FFFFFF;
+    --border-color: #f0f0f0;
+    --table-hover: rgba(13, 110, 253, 0.03);
+    --input-bg: #FFFFFF;
+    --input-border: #E0E0E0;
+    --navbar-bg: linear-gradient(135deg, #0D6EFD, #0B5ED7);
+    --log-bg: #1e1e1e;
+    --log-color: #d4d4d4;
+}
+
+[data-bs-theme="dark"] {
+    --primary-color: #6EA8FE;
+    --bg-main: #1a1d21;
+    --text-main: #e0e0e0;
+    --card-bg: #2c2f33;
+    --card-header-bg: #2c2f33;
+    --border-color: #3a3d41;
+    --table-hover: rgba(110, 168, 254, 0.08);
+    --input-bg: #3a3d41;
+    --input-border: #4a4d51;
+    --navbar-bg: linear-gradient(135deg, #1a1d21, #2c2f33);
+    --log-bg: #0d0d0d;
+    --log-color: #c0c0c0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Noto Sans Arabic', 'Cairo', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+[dir="rtl"] .ms-2 {
+    margin-left: 0 !important;
+    margin-right: 0.5rem !important;
+}
+
+[dir="rtl"] .me-3 {
+    margin-right: 0 !important;
+    margin-left: 1rem !important;
+}
+
+[dir="rtl"] .dropdown-menu-end {
+    right: auto;
+    left: 0;
+}
+
+main {
+    min-height: calc(100vh - 60px);
+}
+
+.navbar {
+    padding: 0.6rem 1rem;
+    background: var(--navbar-bg) !important;
+}
+
+.navbar-brand {
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+}
+
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: none;
+    background-color: var(--card-bg);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+.card .card-header {
+    background: var(--card-header-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-footer {
+    background-color: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+}
+
+.table {
+    --bs-table-bg: transparent;
+    color: var(--text-main);
+}
+
+.table th {
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-main);
+    opacity: 0.7;
+}
+
+.table td {
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+.table-light {
+    --bs-table-bg: var(--card-bg);
+    --bs-table-color: var(--text-main);
+}
+
+.table-hover tbody tr:hover {
+    background-color: var(--table-hover);
+}
+
+.badge {
+    font-weight: 500;
+    padding: 0.4em 0.8em;
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 1.5px solid var(--input-border);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    background-color: var(--input-bg);
+    color: var(--text-main);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+    background-color: var(--input-bg);
+    color: var(--text-main);
+}
+.search-input-wrapper .form-control:not(:placeholder-shown) ~ .search-icon {
+    opacity: 0.7;
+    color: var(--primary-color);
+}
+
+/* Filter selects & date inputs */
+.filter-select,
+.filter-date {
+    height: 42px;
+    border-radius: 10px;
+}
+
+/* Search button */
+.btn-search {
+    height: 42px;
+    border-radius: 10px;
+    background: var(--navbar-bg);
+    border: none;
+    color: #fff;
+    font-size: 1rem;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.btn-search:hover {
+    opacity: 0.9;
+    color: #fff;
+}
+
+.btn-search:active {
+    transform: scale(0.96);
+}
+
+/* Dark mode adjustments for filter card */
+[data-bs-theme="dark"] .filter-card {
+    border-color: var(--border-color);
+}
+
+[data-bs-theme="dark"] .search-input-wrapper .form-control {
+    background-color: var(--input-bg);
+}
+
+.form-check-input {
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+}
+
+.rounded-4 {
+    border-radius: 12px !important;
+}
+
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+.list-group-item {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border-radius: 12px;
+    border: none;
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-color);
+}
+
+.dropdown-menu {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+.dropdown-item {
+    color: var(--text-main);
+}
+
+.dropdown-item:hover {
+    background-color: var(--table-hover);
+    color: var(--text-main);
+}
+
+.dropdown-divider {
+    border-color: var(--border-color);
+}
+
+.nav-tabs .nav-link {
+    color: var(--text-main);
+}
+
+.nav-tabs .nav-link.active {
+    background-color: var(--card-bg);
+    color: var(--primary-color);
+    border-color: var(--border-color) var(--border-color) var(--card-bg);
+}
+
+.bg-white {
+    background-color: var(--card-bg) !important;
+}
+
+.text-muted {
+    color: var(--text-main) !important;
+    opacity: 0.7;
+}
+
+.bg-primary {
+    background: linear-gradient(135deg, #0D6EFD, #0B5ED7) !important;
+}
+
+.bg-success {
+    background: linear-gradient(135deg, #198754, #157347) !important;
+}
+
+.bg-warning {
+    background: linear-gradient(135deg, #FFC107, #D39E00) !important;
+}
+
+.bg-info {
+    background: linear-gradient(135deg, #0DCAF0, #0AA2C0) !important;
+}
+
+.bg-danger {
+    background: linear-gradient(135deg, #DC3545, #B82D3B) !important;
+}
+
+.bg-secondary {
+    background: linear-gradient(135deg, #6C757D, #5C636A) !important;
+}
+
+.select2-container--bootstrap-5 .select2-selection {
+    background-color: var(--input-bg) !important;
+    border-color: var(--input-border) !important;
+    border-radius: 8px !important;
+    min-height: 38px;
+    color: var(--text-main) !important;
+}
+
+#logContainer {
+    background-color: var(--log-bg) !important;
+    color: var(--log-color) !important;
+}
+
+.alert {
+    border-radius: 12px;
+}
+
+@media print {
+    .navbar, .btn, .no-print { display: none !important; }
+}

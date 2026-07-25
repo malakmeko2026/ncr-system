@@ -1,0 +1,1112 @@
+{% extends 'base.html' %}
+{% load static i18n ncr_extras %}
+
+{% block title %}{% trans "Administration" %} - {% trans "NCR" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold"><i class="bi bi-gear-wide-connected"></i> {% trans "Administration Panel" %}</h4>
+</div>
+
+<!-- Tabs -->
+<ul class="nav nav-tabs nav-fill mb-4" id="settingsTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active fw-semibold" id="dashboard-tab" data-bs-toggle="tab" data-bs-target="#dashboard" type="button">
+            <i class="bi bi-speedometer2"></i> {% trans "Dashboard" %}
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link fw-semibold" id="stages-tab" data-bs-toggle="tab" data-bs-target="#stages" type="button">
+            <i class="bi bi-diagram-3"></i> {% trans "Stages" %}
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link fw-semibold" id="engineers-tab" data-bs-toggle="tab" data-bs-target="#engineers" type="button">
+            <i class="bi bi-person-wrench"></i> {% trans "Engineers" %}
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link fw-semibold" id="ncrs-tab" data-bs-toggle="tab" data-bs-target="#ncrs" type="button">
+            <i class="bi bi-list-ul"></i> {% trans "NCRs" %}
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link fw-semibold" id="priorities-tab" data-bs-toggle="tab" data-bs-target="#priorities" type="button">
+            <i class="bi bi-sort-numeric-up"></i> {% trans "Priorities" %}
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link fw-semibold" id="maintenance-tab" data-bs-toggle="tab" data-bs-target="#maintenance" type="button">
+            <i class="bi bi-tools"></i> {% trans "Maintenance" %}
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link fw-semibold" href="{% url 'settings:audit_log' %}">
+            <i class="bi bi-journal-text"></i> {% trans "Audit Log" %}
+        </a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link fw-semibold" href="{% url 'settings:permissions' %}">
+            <i class="bi bi-shield-lock"></i> {% trans "Permissions" %}
+        </a>
+    </li>
+</ul>
+
+<div class="tab-content" id="settingsTabsContent">
+    <!-- ============ DASHBOARD TAB ============ -->
+    <div class="tab-pane fade show active" id="dashboard" role="tabpanel">
+        <div class="row g-2 mb-4">
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm rounded-4 bg-dark text-white h-100">
+                    <div class="card-body text-center py-3">
+                        <h3 class="fw-bold mb-0">{{ total_ncrs }}</h3>
+                        <small>{% trans "Total NCR" %}</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm rounded-4 bg-primary text-white h-100">
+                    <div class="card-body text-center py-3">
+                        <h3 class="fw-bold mb-0">{{ total_users }}</h3>
+                        <small>{% trans "Users" %}</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm rounded-4 bg-info text-white h-100">
+                    <div class="card-body text-center py-3">
+                        <h3 class="fw-bold mb-0">{{ active_users }}</h3>
+                        <small>{% trans "Active Users" %}</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm rounded-4 bg-secondary text-white h-100">
+                    <div class="card-body text-center py-3">
+                        <h3 class="fw-bold mb-0">{{ total_stages }}</h3>
+                        <small>{% trans "Workflow Stages" %}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-2 mb-4">
+            <div class="col-md-2">
+                <div class="card border-0 shadow-sm rounded-4 border-start border-warning border-4 h-100">
+                    <div class="card-body text-center py-2">
+                        <h4 class="fw-bold text-warning mb-0">{{ open_ncrs }}</h4>
+                        <small class="text-muted">{% trans "Open" %}</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card border-0 shadow-sm rounded-4 border-start border-info border-4 h-100">
+                    <div class="card-body text-center py-2">
+                        <h4 class="fw-bold text-info mb-0">{{ in_progress_ncrs }}</h4>
+                        <small class="text-muted">{% trans "In Progress" %}</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="card border-0 shadow-sm rounded-4 border-start border-success border-4 h-100">
+                    <div class="card-body text-center py-2">
+                        <h4 class="fw-bold text-success mb-0">{{ closed_ncrs }}</h4>
+                        <small class="text-muted">{% trans "Closed" %}</small>
+                    </div>
+                </div>
+            </div>
+            {% for pc in priority_cards %}
+            <div class="col-md-2">
+                <div class="card border-0 shadow-sm rounded-4 border-start border-4 h-100" style="border-color: {{ pc.color }} !important;">
+                    <div class="card-body text-center py-2">
+                        <h4 class="fw-bold mb-0" style="color: {{ pc.color }}">{{ pc.count }}</h4>
+                        <small class="text-muted">{{ pc.priority }}</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            <div class="col-md-2">
+                <div class="card border-0 shadow-sm rounded-4 border-start border-success border-4 h-100">
+                    <div class="card-body text-center py-2">
+                        <h4 class="fw-bold text-success mb-0">{{ avg_efficiency }}%</h4>
+                        <small class="text-muted">{% trans "Avg Efficiency" %}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-5">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-header bg-white border-0 pt-3">
+                        <h6 class="fw-bold mb-0"><i class="bi bi-pie-chart"></i> {% trans "Priority Distribution" %}</h6>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="adminPriorityChart" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-7">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-header bg-white border-0 pt-3">
+                        <h6 class="fw-bold mb-0"><i class="bi bi-clock-history"></i> {% trans "Recent Activity" %}</h6>
+                    </div>
+                    <div class="card-body p-0">
+                        {% if recent_logs %}
+                        <div class="list-group list-group-flush">
+                            {% for log in recent_logs %}
+                            <div class="list-group-item border-0 py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="fw-semibold">{{ log.user.get_full_name|default:log.user.username }}</small>
+                                        {% if log.ncr %}
+                                        <a href="{% url 'ncr:detail' log.ncr.pk %}" class="text-decoration-none small">#{{ log.ncr.ncr_number }}</a>
+                                        {% endif %}
+                                        <span class="badge bg-{% if log.action == 'CREATE' %}success{% elif log.action == 'UPDATE' %}info{% elif log.action == 'DELETE' %}danger{% else %}secondary{% endif %} ms-1">{{ log.get_action_display }}</span>
+                                        <br>
+                                        <small class="text-muted">{{ log.description|truncatechars:60 }}</small>
+                                    </div>
+                                    <small class="text-muted text-nowrap ms-2">{{ log.created_at|date:"Y-m-d H:i" }}</small>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="text-muted text-center py-4">{% trans "No recent activity" %}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-header bg-white border-0 pt-3">
+                        <h6 class="fw-bold mb-0"><i class="bi bi-table"></i> {% trans "Stage Performance" %}</h6>
+                    </div>
+                    <div class="card-body p-0">
+                        {% if stage_perf %}
+                        <table class="table table-sm table-borderless mb-0">
+                            <thead>
+                                <tr class="small text-muted">
+                                <th>{% sortable_th 'current_stage_order' _('Stage') request %}</th>
+                                    <th class="text-center">{% trans "Total" %}</th>
+                                    <th class="text-center">{% trans "Avg Delay" %}</th>
+                                    <th class="text-center">{% trans "Avg Eff" %}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for s in stage_perf %}
+                                <tr>
+                                    <td>{% if LANGUAGE_CODE == 'ar' %}{{ s.stage__name_ar }}{% else %}{{ s.stage__name }}{% endif %}</td>
+                                    <td class="text-center">{{ s.total }}</td>
+                                    <td class="text-center">
+                                        <span class="badge {% if s.avg_delay > 0 %}bg-danger{% else %}bg-success{% endif %}">{{ s.avg_delay|floatformat:1 }}d</span>
+                                    </td>
+                                    <td class="text-center">{{ s.avg_eff|floatformat:0 }}%</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        {% else %}
+                        <p class="text-muted text-center py-4">{% trans "No completed stages yet" %}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-header bg-white border-0 pt-3">
+                        <h6 class="fw-bold mb-0"><i class="bi bi-info-circle"></i> {% trans "System Info" %}</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <small class="text-muted d-block">{% trans "Python" %}</small>
+                            <span class="fw-semibold">{{ py_version }}</span>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted d-block">{% trans "Django" %}</small>
+                            <span class="fw-semibold">{{ dj_version }}</span>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted d-block">{% trans "Database" %}</small>
+                            <span class="fw-semibold">{% trans "SQLite" %}</span>
+                        </div>
+                        <div>
+                            <small class="text-muted d-block">{% trans "Total Backups" %}</small>
+                            <span class="fw-semibold">{{ backups|length }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-header bg-white border-0 pt-3">
+                        <h6 class="fw-bold mb-0"><i class="bi bi-check-circle"></i> {% trans "Quick Actions" %}</h6>
+                    </div>
+                    <div class="card-body d-flex flex-column gap-2">
+                        <a href="{% url 'ncr:create' %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-plus-circle"></i> {% trans "New NCR" %}</a>
+                        <a href="{% url 'reports:export_pdf' %}" class="btn btn-outline-danger btn-sm"><i class="bi bi-file-earmark-pdf"></i> {% trans "Export PDF" %}</a>
+                        <a href="{% url 'reports:export_excel' %}" class="btn btn-outline-success btn-sm"><i class="bi bi-file-earmark-excel"></i> {% trans "Export Excel" %}</a>
+                        <form method="post" action="{% url 'settings:backup' %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-secondary btn-sm w-100"><i class="bi bi-cloud-arrow-down"></i> {% trans "Backup Now" %}</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ STAGES TAB ============ -->
+    <div class="tab-pane fade" id="stages" role="tabpanel">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white border-0 pt-3 d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="fw-bold mb-0"><i class="bi bi-diagram-3"></i> {% trans "Workflow Stages" %}</h5>
+                    <small class="text-muted">{% trans "Add, edit, or delete workflow stages" %}</small>
+                </div>
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addStageModal">
+                    <i class="bi bi-plus-circle"></i> {% trans "Add Stage" %}
+                </button>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th><a href="?sort_stage=order&amp;dir_stage={% if request.GET.sort_stage == 'order' and request.GET.dir_stage == 'asc' %}desc{% else %}asc{% endif %}{% if request.GET.tab %}&amp;tab={{ request.GET.tab }}{% endif %}" class="text-decoration-none text-dark">#{% if request.GET.sort_stage == 'order' %}{% if request.GET.dir_stage == 'asc' %} ▲{% else %} ▼{% endif %}{% endif %}</a></th>
+                            <th><a href="?sort_stage=name&amp;dir_stage={% if request.GET.sort_stage == 'name' and request.GET.dir_stage == 'asc' %}desc{% else %}asc{% endif %}{% if request.GET.tab %}&amp;tab={{ request.GET.tab }}{% endif %}" class="text-decoration-none text-dark">{% trans "English Name" %}{% if request.GET.sort_stage == 'name' %}{% if request.GET.dir_stage == 'asc' %} ▲{% else %} ▼{% endif %}{% endif %}</a></th>
+                            <th><a href="?sort_stage=name_ar&amp;dir_stage={% if request.GET.sort_stage == 'name_ar' and request.GET.dir_stage == 'asc' %}desc{% else %}asc{% endif %}{% if request.GET.tab %}&amp;tab={{ request.GET.tab }}{% endif %}" class="text-decoration-none text-dark">{% trans "Arabic Name" %}{% if request.GET.sort_stage == 'name_ar' %}{% if request.GET.dir_stage == 'asc' %} ▲{% else %} ▼{% endif %}{% endif %}</a></th>
+                            <th><a href="?sort_stage=planned_days&amp;dir_stage={% if request.GET.sort_stage == 'planned_days' and request.GET.dir_stage == 'asc' %}desc{% else %}asc{% endif %}{% if request.GET.tab %}&amp;tab={{ request.GET.tab }}{% endif %}" class="text-decoration-none text-dark">{% trans "Planned Days" %}{% if request.GET.sort_stage == 'planned_days' %}{% if request.GET.dir_stage == 'asc' %} ▲{% else %} ▼{% endif %}{% endif %}</a></th>
+                            <th>{% trans "Actions" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for stage in stages %}
+                        <tr>
+                            <form method="post" action="{% url 'settings:stage_update' stage.pk %}">
+                                {% csrf_token %}
+                                <td class="align-middle fw-bold">{{ stage.order }}</td>
+                                <td><input type="text" name="name" value="{{ stage.name }}" class="form-control form-control-sm"></td>
+                                <td><input type="text" name="name_ar" value="{{ stage.name_ar }}" class="form-control form-control-sm"></td>
+                                <td><input type="number" name="planned_days" value="{{ stage.planned_days }}" class="form-control form-control-sm" style="width: 80px;"></td>
+                                <td>
+                                    <div class="d-flex gap-1">
+                                        <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-check-lg"></i></button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteStageModal{{ stage.pk }}">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </form>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ENGINEERS TAB ============ -->
+    <div class="tab-pane fade" id="engineers" role="tabpanel">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white border-0 pt-3 d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="fw-bold mb-0"><i class="bi bi-person-wrench"></i> {% trans "Engineers" %}</h5>
+                    <small class="text-muted">{% trans "Manage engineer names" %}</small>
+                </div>
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addEngineerModal">
+                    <i class="bi bi-plus-circle"></i> {% trans "Add Engineer" %}
+                </button>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th><a href="?sort_eng=name&amp;dir_eng={% if request.GET.sort_eng == 'name' and request.GET.dir_eng == 'asc' %}desc{% else %}asc{% endif %}{% if request.GET.tab %}&amp;tab={{ request.GET.tab }}{% endif %}" class="text-decoration-none text-dark">{% trans "Name" %}{% if request.GET.sort_eng == 'name' %}{% if request.GET.dir_eng == 'asc' %} ▲{% else %} ▼{% endif %}{% endif %}</a></th>
+                                <th><a href="?sort_eng=phone&amp;dir_eng={% if request.GET.sort_eng == 'phone' and request.GET.dir_eng == 'asc' %}desc{% else %}asc{% endif %}{% if request.GET.tab %}&amp;tab={{ request.GET.tab }}{% endif %}" class="text-decoration-none text-dark">{% trans "Phone" %}{% if request.GET.sort_eng == 'phone' %}{% if request.GET.dir_eng == 'asc' %} ▲{% else %} ▼{% endif %}{% endif %}</a></th>
+                                <th><a href="?sort_eng=is_active&amp;dir_eng={% if request.GET.sort_eng == 'is_active' and request.GET.dir_eng == 'asc' %}desc{% else %}asc{% endif %}{% if request.GET.tab %}&amp;tab={{ request.GET.tab }}{% endif %}" class="text-decoration-none text-dark">{% trans "Status" %}{% if request.GET.sort_eng == 'is_active' %}{% if request.GET.dir_eng == 'asc' %} ▲{% else %} ▼{% endif %}{% endif %}</a></th>
+                                <th>{% trans "NCRs" %}</th>
+                                <th>{% trans "Actions" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for eng in engineers %}
+                            <tr>
+                                <td class="fw-semibold">{{ eng.name }}</td>
+                                <td>{{ eng.phone|default:"-" }}</td>
+                                <td>{% if eng.is_active %}<span class="badge bg-success">{% trans "Active" %}</span>{% else %}<span class="badge bg-secondary">{% trans "Inactive" %}</span>{% endif %}</td>
+                                <td>{{ eng.assigned_ncrs.count }}</td>
+                                <td>
+                                    <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#editEngineerModal{{ eng.pk }}">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteEngineerModal{{ eng.pk }}">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="5" class="text-center text-muted py-4">{% trans "No engineers yet" %}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ NCRs TAB ============ -->
+    <div class="tab-pane fade" id="ncrs" role="tabpanel">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white border-0 pt-3">
+                <h5 class="fw-bold mb-0"><i class="bi bi-list-ul"></i> {% trans "NCR" %}</h5>
+                <small class="text-muted">{% trans "View, edit, or delete NCR records (last 100)" %}</small>
+            </div>
+            <div class="card-body p-0">
+                <div class="px-3 pt-2 pb-1">
+                    <form method="get" class="d-flex gap-2">
+                        <input type="hidden" name="tab" value="ncrs">
+                        <input type="hidden" name="sort" value="{{ request.GET.sort|default:'' }}">
+                        <input type="hidden" name="dir" value="{{ request.GET.dir|default:'' }}">
+                        <input type="text" name="ncr_search" class="form-control form-control-sm" style="max-width:300px" placeholder="{% trans 'Search NCR, contract, project, engineer...' %}" value="{{ request.GET.ncr_search|default:'' }}">
+                        <button type="submit" class="btn btn-sm btn-outline-primary"><i class="bi bi-search"></i> {% trans 'Search' %}</button>
+                        {% if request.GET.ncr_search or request.GET.sort %}
+                            <a href="?tab=ncrs" class="btn btn-sm btn-outline-secondary">{% trans 'Clear' %}</a>
+                        {% endif %}
+                    </form>
+                </div>
+                <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+                    <table class="table table-sm table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>{% sortable_th 'ncr_number' _('NCR #') request %}</th>
+                                <th>{% sortable_th 'old_number' _('Contract #') request %}</th>
+                                <th>{% sortable_th 'project_name' _('Project / Customer') request %}</th>
+                                <th>{% sortable_th 'current_stage_order' _('Stage') request %}</th>
+                                <th>{% sortable_th 'priority' _('Priority') request %}</th>
+                                <th>{% sortable_th 'status' _('Status') request %}</th>
+                                <th>{% sortable_th 'engineer__name' _('Engineer') request %}</th>
+                                <th>{% sortable_th 'created_at' _('Created') request %}</th>
+                                <th>{% sortable_th 'discovery_date' _('Discovery Date') request %}</th>
+                                <th>{% sortable_th 'closed_at' _('Closed Date') request %}</th>
+                                <th>{% trans "Actions" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ncr in all_ncrs %}
+                            <tr>
+                                <td class="fw-semibold">{{ ncr.ncr_number }}</td>
+                                <td><small>{{ ncr.old_number|default:'-' }}</small></td>
+                                <td><small>{{ ncr.project_name|truncatechars:30 }}</small></td>
+                                <td><small>{{ ncr.get_current_stage_name }}</small></td>
+                                <td>
+                                    <span class="badge {{ ncr.priority_badge_class }}"{% if ncr.priority_badge_style %} style="{{ ncr.priority_badge_style }}"{% endif %}>
+                                        {{ ncr.priority_display }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge {% if ncr.status == 'OPEN' %}bg-warning{% elif ncr.status == 'IN_PROGRESS' %}bg-info{% else %}bg-success{% endif %}">
+                                        {{ ncr.get_status_display }}
+                                    </span>
+                                </td>
+                                <td><small>{% if ncr.engineer %}{{ ncr.engineer.name }}{% else %}-{% endif %}</small></td>
+                                <td><small>{{ ncr.created_at|date:"Y-m-d" }}</small></td>
+                                <td><small>{% if ncr.discovery_date %}{{ ncr.discovery_date|date:"Y-m-d" }}{% else %}-{% endif %}</small></td>
+                                <td><small>{% if ncr.closed_at %}{{ ncr.closed_at|date:"Y-m-d" }}{% else %}-{% endif %}</small></td>
+                                <td>
+                                    <div class="d-flex gap-1">
+                                        <a href="{% url 'ncr:detail' ncr.pk %}" class="btn btn-sm btn-outline-primary" title="{% trans 'View' %}">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a href="{% url 'settings:ncr_stage_list' ncr.pk %}" class="btn btn-sm btn-outline-info" title="{% trans 'Manage Stages' %}">
+                                            <i class="bi bi-diagram-3"></i>
+                                        </a>
+                                        <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#editNcrModal{{ ncr.pk }}" title="{% trans 'Edit' %}">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteNcrModal{{ ncr.pk }}" title="{% trans 'Delete' %}">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="11" class="text-center py-4 text-muted">{% trans "No NCRs found" %}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ PRIORITIES TAB ============ -->
+    <div class="tab-pane fade" id="priorities" role="tabpanel">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white border-0 pt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                    <h5 class="fw-bold mb-0"><i class="bi bi-sort-numeric-up"></i> {% trans "Priority Levels" %}</h5>
+                    <small class="text-muted">{% trans "Configure the minimum delay days for each priority level" %}</small>
+                </div>
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addPriorityModal">
+                    <i class="bi bi-plus-circle"></i> {% trans "Add Priority" %}
+                </button>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{% url 'settings:priority_update' %}">
+                    {% csrf_token %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>{% trans "Priority" %}</th>
+                                    <th>{% trans "English Name" %}</th>
+                                    <th>{% trans "Arabic Name" %}</th>
+                                    <th>{% trans "Min Delay Days" %}</th>
+                                    <th>{% trans "Color" %}</th>
+                                    <th style="width:80px">{% trans "Actions" %}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for level in priority_levels %}
+                                <tr>
+                                    <td class="fw-semibold align-middle">
+                                        <span class="badge {{ level.badge_class }}"{% if level.badge_style %} style="{{ level.badge_style }}"{% endif %}>
+                                            {% if LANGUAGE_CODE == 'ar' %}{{ level.name_ar|default:level.name }}{% else %}{{ level.name }}{% endif %}
+                                        </span>
+                                    </td>
+                                    <td><input type="text" name="name_{{ level.pk }}" value="{{ level.name }}" class="form-control form-control-sm"></td>
+                                    <td><input type="text" name="name_ar_{{ level.pk }}" value="{{ level.name_ar }}" class="form-control form-control-sm"></td>
+                                    <td><input type="number" name="min_days_{{ level.pk }}" value="{{ level.min_delay_days }}" class="form-control form-control-sm" style="width:100px" min="0"></td>
+                                    <td><input type="color" name="color_{{ level.pk }}" value="{{ level.color|default:'#6C757D' }}" class="form-control form-control-color" style="width:60px;height:32px;padding:2px"></td>
+                                    <td>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deletePriorityModal{{ level.pk }}">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-3">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg"></i> {% trans "Save Changes" %}
+                        </button>
+                    </div>
+                </form>
+                <div class="mt-3 alert alert-info small">
+                    <i class="bi bi-info-circle"></i>
+                    {% trans "Priority is auto-assigned based on the highest delay days. The system checks thresholds from highest to lowest and assigns the matching priority. 'Low' is only assigned when all stages are completed." %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Priority Modal -->
+    <div class="modal fade" id="addPriorityModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-plus-circle"></i> {% trans "Add Priority" %}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form method="post" action="{% url 'settings:priority_create' %}">
+                    {% csrf_token %}
+                    <div class="modal-body">
+                        <div class="mb-2">
+                            <label class="form-label small">{% trans "Priority Code" %}</label>
+                            <input type="text" name="priority" class="form-control form-control-sm" required placeholder="{% trans 'e.g. URGENT' %}">
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small">{% trans "English Name" %}</label>
+                            <input type="text" name="name" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small">{% trans "Arabic Name" %}</label>
+                            <input type="text" name="name_ar" class="form-control form-control-sm">
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small">{% trans "Min Delay Days" %}</label>
+                            <input type="number" name="min_delay_days" class="form-control form-control-sm" value="0" min="0" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small">{% trans "Color" %}</label>
+                            <input type="color" name="color" class="form-control form-control-color" value="#6C757D">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                        <button type="submit" class="btn btn-primary btn-sm">{% trans "Create" %}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Priority Modals -->
+    {% for level in priority_levels %}
+    <div class="modal fade" id="deletePriorityModal{{ level.pk }}" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">{% trans "Confirm Delete" %}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="bi bi-exclamation-triangle text-danger" style="font-size: 3rem;"></i>
+                    <p class="mt-2 mb-0">{% trans "Delete priority" %} <strong>{% if LANGUAGE_CODE == 'ar' %}{{ level.name_ar|default:level.name }}{% else %}{{ level.name }}{% endif %}</strong>?</p>
+                    <small class="text-danger">{% trans "Existing NCRs with this priority will keep their current value." %}</small>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <form method="post" action="{% url 'settings:priority_delete' level.pk %}">
+                        {% csrf_token %}
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                        <button type="submit" class="btn btn-danger btn-sm">{% trans "Delete" %}</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- ============ MAINTENANCE TAB ============ -->
+    <div class="tab-pane fade" id="maintenance" role="tabpanel">
+        <div class="row g-3">
+
+            <!-- Maintenance Mode Toggle -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-header bg-white border-0 pt-3">
+                        <h5 class="fw-bold"><i class="bi bi-shield-exclamation"></i> {% trans "Maintenance Mode" %}</h5>
+                        <small class="text-muted">{% trans "Enable or disable system maintenance mode" %}</small>
+                    </div>
+                    <div class="card-body d-flex flex-column align-items-center justify-content-center text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-tools {% if maintenance_mode == '1' %}text-warning{% else %}text-muted{% endif %}" style="font-size: 4rem;"></i>
+                        </div>
+                        <h4 class="fw-bold mb-2">
+                            {% if maintenance_mode == '1' %}
+                                <span class="text-warning">{% trans "Maintenance Mode is ON" %}</span>
+                            {% else %}
+                                <span class="text-success">{% trans "System is Live" %}</span>
+                            {% endif %}
+                        </h4>
+                        <p class="text-muted small mb-3">
+                            {% if maintenance_mode == '1' %}
+                                {% trans "Only administrators can access the system. All other users will see a maintenance page." %}
+                            {% else %}
+                                {% trans "All users can access the system normally." %}
+                            {% endif %}
+                        </p>
+                        <form method="post" action="{% url 'settings:maintenance_toggle' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-lg {% if maintenance_mode == '1' %}btn-success{% else %}btn-warning{% endif %} px-5">
+                                <i class="bi {% if maintenance_mode == '1' %}bi-play-circle{% else %}bi-pause-circle{% endif %}"></i>
+                                {% if maintenance_mode == '1' %}
+                                    {% trans "Disable Maintenance Mode" %}
+                                {% else %}
+                                    {% trans "Enable Maintenance Mode" %}
+                                {% endif %}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backup & Restore -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-header bg-white border-0 pt-3">
+                        <h5 class="fw-bold"><i class="bi bi-database"></i> {% trans "Backup & Restore" %}</h5>
+                        <small class="text-muted">{% trans "Create or restore database backups" %}</small>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" action="{% url 'settings:backup' %}" class="mb-3">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-cloud-arrow-down"></i> {% trans "Create Backup Now" %}
+                            </button>
+                        </form>
+                        {% if backups %}
+                        <h6 class="fw-semibold mt-3">{% trans "Available Backups" %} ({{ backups|length }})</h6>
+                        <div class="list-group list-group-flush" style="max-height: 250px; overflow-y: auto;">
+                            {% for b in backups %}
+                            <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <div class="small">
+                                    <div class="fw-semibold">{{ b.name }}</div>
+                                    <span class="text-muted">{{ b.modified|date:'Y-m-d H:i' }} — {{ b.size|filesizeformat }}</span>
+                                </div>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{% url 'settings:download_backup' b.name %}" class="btn btn-outline-secondary" title="{% trans 'Download' %}">
+                                        <i class="bi bi-download"></i>
+                                    </a>
+                                    <a href="{% url 'settings:restore' b.name %}" class="btn btn-outline-warning" title="{% trans 'Restore' %}"
+                                       onclick="return confirm('{% trans 'Restore this backup? Current data will be replaced.' %}')">
+                                        <i class="bi bi-arrow-counterclockwise"></i>
+                                    </a>
+                                    <a href="{% url 'settings:delete_backup' b.name %}" class="btn btn-outline-danger" title="{% trans 'Delete' %}"
+                                       onclick="return confirm('{% trans 'Delete this backup? This cannot be undone.' %}')">
+                                        <i class="bi bi-trash3"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="text-muted text-center py-3">{% trans "No backups yet." %}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Health -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-header bg-white border-0 pt-3 d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="fw-bold mb-0"><i class="bi bi-heart-pulse"></i> {% trans "System Health" %}</h5>
+                            <small class="text-muted">{% trans "System environment and status" %}</small>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary" onclick="runHealthCheck()">
+                            <i class="bi bi-arrow-clockwise"></i> {% trans "Check" %}
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div id="healthStatus">
+                            <div class="mb-2">
+                                <small class="text-muted d-block">Python</small>
+                                <span class="fw-semibold">{{ py_version }}</span>
+                            </div>
+                            <div class="mb-2">
+                                <small class="text-muted d-block">Django</small>
+                                <span class="fw-semibold">{{ dj_version }}</span>
+                            </div>
+                            <div class="mb-2">
+                                <small class="text-muted d-block">{% trans "Database" %}</small>
+                                <span class="fw-semibold">{% trans "SQLite" %}</span>
+                            </div>
+                            <div class="mb-2">
+                                <small class="text-muted d-block">{% trans "Active Sessions" %}</small>
+                                <span class="fw-semibold">{{ session_count }}</span>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block">{% trans "Platform" %}</small>
+                                <span class="fw-semibold small">{{ py_version }}</span>
+                            </div>
+                        </div>
+                        <div id="healthDetails" class="mt-3 d-none"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Database & Cache Management -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-header bg-white border-0 pt-3">
+                        <h5 class="fw-bold"><i class="bi bi-database-gear"></i> {% trans "Database & Cache" %}</h5>
+                        <small class="text-muted">{% trans "Optimization and maintenance tools" %}</small>
+                    </div>
+                    <div class="card-body d-flex flex-column gap-2">
+                        <form method="post" action="{% url 'settings:database_optimize' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-skip-forward"></i> {% trans "Optimize Database (VACUUM)" %}
+                            </button>
+                        </form>
+                        <form method="post" action="{% url 'settings:clear_sessions' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-warning w-100">
+                                <i class="bi bi-person-x"></i> {% trans "Clear All Sessions" %}
+                            </button>
+                        </form>
+                        <small class="text-muted text-center">
+                            <i class="bi bi-info-circle"></i>
+                            {% trans "Optimization compacts the database. Clearing sessions logs out all users." %}
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="col-12">
+                <div class="card border-0 shadow-sm rounded-4 border-danger border-opacity-25">
+                    <div class="card-header bg-white border-0 pt-3">
+                        <h5 class="fw-bold text-danger"><i class="bi bi-exclamation-triangle"></i> {% trans "Danger Zone" %}</h5>
+                        <small class="text-muted">{% trans "Irreversible actions" %}</small>
+                    </div>
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <p class="text-muted small mb-md-0">
+                                    <i class="bi bi-info-circle"></i>
+                                    {% trans "Delete all NCRs, stages, audit logs, and settings from the database. Users and workflow stage definitions will be preserved. This action cannot be undone." %}
+                                </p>
+                            </div>
+                            <div class="col-md-4">
+                                <form method="post" action="{% url 'settings:delete_all' %}">
+                                    {% csrf_token %}
+                                    <div class="input-group">
+                                        <input type="text" name="confirm" class="form-control form-control-sm" placeholder='{% trans "Type DELETE" %}' required>
+                                        <button type="submit" class="btn btn-danger" onclick="return confirm('{% trans 'Are you sure? This action cannot be undone.' %}')">
+                                            <i class="bi bi-trash3"></i> {% trans "Delete All Data" %}
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ============ MODALS ============ -->
+
+<!-- Add Stage Modal -->
+<div class="modal fade" id="addStageModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-plus-circle"></i> {% trans "Add Stage" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="{% url 'settings:stage_create' %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <label class="form-label small">{% trans "English Name" %}</label>
+                        <input type="text" name="name" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small">{% trans "Arabic Name" %}</label>
+                        <input type="text" name="name_ar" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small">{% trans "Planned Days" %}</label>
+                        <input type="number" name="planned_days" class="form-control form-control-sm" value="1" min="1" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-primary btn-sm">{% trans "Create" %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Stage Modals -->
+{% for stage in stages %}
+<div class="modal fade" id="deleteStageModal{{ stage.pk }}" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title">{% trans "Confirm Delete" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <i class="bi bi-exclamation-triangle text-danger" style="font-size: 3rem;"></i>
+                <p class="mt-2 mb-0">{% trans "Delete stage" %} <strong>{{ stage.display_name }}</strong>?</p>
+                <small class="text-danger">{% trans "This will also remove all NCR stage records for this stage." %}</small>
+            </div>
+            <div class="modal-footer border-0 justify-content-center">
+                <form method="post" action="{% url 'settings:stage_delete' stage.pk %}">
+                    {% csrf_token %}
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-danger btn-sm">{% trans "Delete" %}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<!-- Edit NCR Modals -->
+{% for ncr in all_ncrs %}
+<div class="modal fade" id="editNcrModal{{ ncr.pk }}" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-pencil"></i> {% trans "Edit NCR" %}: {{ ncr.ncr_number }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="{% url 'settings:ncr_edit' ncr.pk %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <label class="form-label small">{% trans "NCR #" %}</label>
+                            <input type="text" name="ncr_number" value="{{ ncr.ncr_number }}" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small">{% trans "Contract #" %}</label>
+                            <input type="text" name="old_number" value="{{ ncr.old_number }}" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small">{% trans "Project / Customer" %}</label>
+                            <input type="text" name="project_name" value="{{ ncr.project_name }}" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small">{% trans "Description" %}</label>
+                            <textarea name="description" class="form-control form-control-sm" rows="2">{{ ncr.description }}</textarea>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small">{% trans "Priority" %}</label>
+                            <select name="priority" class="form-select form-select-sm">
+                                <option value="">---</option>
+                                {% for level in priority_levels %}
+                                <option value="{{ level.priority }}" {% if ncr.priority == level.priority %}selected{% endif %}>{% if LANGUAGE_CODE == 'ar' %}{{ level.name_ar|default:level.name }}{% else %}{{ level.name }}{% endif %}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small">{% trans "Engineer" %}</label>
+                            <select name="engineer" class="form-select form-select-sm">
+                                <option value="">---</option>
+                                {% for e in engineers %}
+                                <option value="{{ e.pk }}" {% if ncr.engineer and ncr.engineer.pk == e.pk %}selected{% endif %}>{{ e.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small">{% trans "Discovery Date" %}</label>
+                            <input type="date" name="discovery_date" value="{{ ncr.discovery_date|date:'Y-m-d' }}" class="form-control form-control-sm">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-primary btn-sm">{% trans "Save Changes" %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Delete NCR Modal -->
+<div class="modal fade" id="deleteNcrModal{{ ncr.pk }}" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title">{% trans "Confirm Delete" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <i class="bi bi-exclamation-triangle text-danger" style="font-size: 3rem;"></i>
+                <p class="mt-2 mb-0">{% trans "Delete NCR" %} <strong>{{ ncr.ncr_number }}</strong>?</p>
+                <small class="text-danger">{% trans "This will permanently delete all stage records and audit logs." %}</small>
+            </div>
+            <div class="modal-footer border-0 justify-content-center">
+                <form method="post" action="{% url 'settings:ncr_delete' ncr.pk %}">
+                    {% csrf_token %}
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-danger btn-sm">{% trans "Delete" %}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<!-- Add System Setting Modal -->
+<!-- Add Engineer Modal -->
+<div class="modal fade" id="addEngineerModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-person-plus"></i> {% trans "Add Engineer" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="{% url 'settings:engineer_create' %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <label class="form-label small">{% trans "Name" %}</label>
+                        <input type="text" name="name" class="form-control form-control-sm" required maxlength="100">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small">{% trans "Phone" %}</label>
+                        <input type="text" name="phone" class="form-control form-control-sm" maxlength="20">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-primary btn-sm">{% trans "Create" %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% for eng in engineers %}
+<!-- Edit Engineer Modal {{ eng.pk }} -->
+<div class="modal fade" id="editEngineerModal{{ eng.pk }}" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-pencil"></i> {% trans "Edit Engineer" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="{% url 'settings:engineer_update' eng.pk %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <label class="form-label small">{% trans "Name" %}</label>
+                        <input type="text" name="name" class="form-control form-control-sm" required maxlength="100" value="{{ eng.name }}">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small">{% trans "Phone" %}</label>
+                        <input type="text" name="phone" class="form-control form-control-sm" maxlength="20" value="{{ eng.phone }}">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-primary btn-sm">{% trans "Save" %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Engineer Modal {{ eng.pk }} -->
+<div class="modal fade" id="deleteEngineerModal{{ eng.pk }}" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-trash"></i> {% trans "Delete Engineer" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="{% url 'settings:engineer_delete' eng.pk %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <p>{% trans "Are you sure you want to delete engineer" %} <strong>{{ eng.name }}</strong>?</p>
+                    <p class="text-danger small"><i class="bi bi-exclamation-triangle"></i> {% trans "This will unassign this engineer from all NCRs." %}</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-danger btn-sm">{% trans "Delete" %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+
+
+{% block extra_js %}
+<script>
+function loadLogs() {
+    var container = document.getElementById('logContainer');
+    container.innerHTML = '<div class="text-center py-3"><div class="spinner-border spinner-border-sm text-light"></div> {% trans "Loading..." %}</div>';
+    fetch('{% url "settings:system_logs" %}?lines=100')
+        .then(function(r) { return r.text(); })
+        .then(function(html) {
+            container.innerHTML = html;
+        })
+        .catch(function() {
+            container.innerHTML = '<div class="text-center text-danger py-3">{% trans "Failed to load logs" %}</div>';
+        });
+}
+
+function runHealthCheck() {
+    var btn = event.target;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> {% trans "Checking..." %}';
+    var div = document.getElementById('healthDetails');
+    div.classList.remove('d-none');
+    div.innerHTML = '<div class="text-center py-2"><div class="spinner-border spinner-border-sm text-primary"></div> {% trans "Running checks..." %}</div>';
+    fetch('{% url "settings:system_health" %}')
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            var html = '<div class="small">';
+            html += '<div class="mb-2"><span class="badge bg-success">' + data.passed.length + ' Passed</span> <span class="badge bg-warning">' + data.warnings.length + ' Warnings</span> <span class="badge bg-danger">' + data.issues.length + ' Issues</span> <span class="badge bg-info">Score: ' + data.score + '%</span></div>';
+            if (data.passed.length) {
+                html += '<div class="mb-1"><span class="text-success fw-semibold">Passed:</span></div>';
+                data.passed.forEach(function(p) { html += '<div class="text-success ms-2">\u2713 ' + p + '</div>'; });
+            }
+            if (data.warnings.length) {
+                html += '<div class="mb-1 mt-2"><span class="text-warning fw-semibold">Warnings:</span></div>';
+                data.warnings.forEach(function(w) { html += '<div class="text-warning ms-2">\u26A0 ' + w + '</div>'; });
+            }
+            if (data.issues.length) {
+                html += '<div class="mb-1 mt-2"><span class="text-danger fw-semibold">Issues:</span></div>';
+                data.issues.forEach(function(i) { html += '<div class="text-danger ms-2">\u2717 ' + i + '</div>'; });
+            }
+            html += '</div>';
+            div.innerHTML = html;
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> {% trans "Check" %}';
+        })
+        .catch(function() {
+            div.innerHTML = '<div class="text-danger text-center py-2">{% trans "Health check failed" %}</div>';
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> {% trans "Check" %}';
+        });
+}
+
+function toggleAllPerms(btn, userId) {
+    var checkboxes = document.querySelectorAll('#permUserModal' + userId + ' input[name="permissions"]');
+    var allChecked = true;
+    for (var i = 0; i < checkboxes.length; i++) { if (!checkboxes[i].checked) { allChecked = false; break; } }
+    for (var i = 0; i < checkboxes.length; i++) { checkboxes[i].checked = !allChecked; }
+    btn.innerHTML = allChecked ? '<i class="bi bi-select-all"></i> {% trans "Select All" %}' : '<i class="bi bi-x-circle"></i> {% trans "Deselect All" %}';
+}
+document.addEventListener('DOMContentLoaded', function() {
+    var savedTab = sessionStorage.getItem('settings_active_tab');
+    if (savedTab) {
+        var tab = document.querySelector('[data-bs-target="#' + savedTab + '"]');
+        if (tab) {
+            var trigger = new bootstrap.Tab(tab);
+            trigger.show();
+            sessionStorage.removeItem('settings_active_tab');
+        }
+    } else if (window.location.hash) {
+        var tab = document.querySelector('[data-bs-target="' + window.location.hash + '"]');
+        if (tab) {
+            var trigger = new bootstrap.Tab(tab);
+            trigger.show();
+        }
+    }
+    // Save active tab before any form submission
+    document.querySelectorAll('#settingsTabsContent form').forEach(function(f) {
+        f.addEventListener('submit', function() {
+            var activePane = document.querySelector('#settingsTabsContent .tab-pane.active');
+            if (activePane) {
+                sessionStorage.setItem('settings_active_tab', activePane.id);
+            }
+        });
+    });
+    // Also save on tab click
+    document.querySelectorAll('#settingsTabs [data-bs-toggle="tab"]').forEach(function(t) {
+        t.addEventListener('shown.bs.tab', function(e) {
+            sessionStorage.setItem('settings_active_tab', e.target.getAttribute('data-bs-target').replace('#', ''));
+        });
+    });
+});
+var priorityData = {
+    labels: [{% for p in priority_stats %}'{{ p.priority }}',{% endfor %}],
+    data: [{% for p in priority_stats %}{{ p.count }},{% endfor %}]
+};
+if (priorityData.data.length > 0) {
+    var ctx = document.getElementById('adminPriorityChart');
+    if (ctx) {
+        new Chart(ctx.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+                labels: priorityData.labels,
+                datasets: [{ data: priorityData.data, backgroundColor: [{% for p in priority_stats %}'{{ p.color }}',{% endfor %}], borderWidth: 0 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } } }
+        });
+    }
+}
+</script>
+{% endblock %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Access Denied" %} - {% trans "NCR" %}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="display-1 text-danger mb-3">
+                <i class="bi bi-lock"></i>
+            </div>
+            <h2 class="fw-bold mb-3">{% trans "Access Denied" %}</h2>
+            <p class="text-muted mb-4">
+                {% trans "You do not have the required permissions to access this page. Please contact your administrator if you believe this is an error." %}
+            </p>
+            <a href="{% url 'dashboard:home' %}" class="btn btn-primary">
+                <i class="bi bi-house-door"></i> {% trans "Back to Dashboard" %}
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

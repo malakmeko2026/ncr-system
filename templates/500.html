@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Server Error" %} - {% trans "NCR" %}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="display-1 text-danger mb-3">
+                <i class="bi bi-exclamation-triangle"></i>
+            </div>
+            <h1 class="display-4 fw-bold text-secondary mb-3">500</h1>
+            <h2 class="fw-bold mb-3">{% trans "Server Error" %}</h2>
+            <p class="text-muted mb-4">
+                {% trans "An unexpected error occurred. Our technical team has been notified. Please try again later." %}
+            </p>
+            <a href="{% url 'dashboard:home' %}" class="btn btn-primary btn-lg">
+                <i class="bi bi-house-door"></i> {% trans "Back to Dashboard" %}
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

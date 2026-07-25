@@ -1,0 +1,437 @@
+{% extends 'base.html' %}
+{% load static i18n ncr_extras %}
+{% get_current_language as LANGUAGE_CODE %}
+{% block title %}{% trans "Discovery Reports" %} - {% trans "NCR" %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h4 class="fw-bold mb-0"><i class="bi bi-calendar-check me-2"></i>{% trans "Discovery Reports" %}</h4>
+    <div class="d-flex gap-2">
+        <a href="{% url 'reports:export_pdf' %}?{{ request.GET.urlencode }}" class="btn btn-outline-danger btn-sm">
+            <i class="bi bi-file-earmark-pdf"></i> {% trans "Export PDF" %}
+        </a>
+        <a href="{% url 'reports:export_excel' %}?{{ request.GET.urlencode }}" class="btn btn-outline-success btn-sm">
+            <i class="bi bi-file-earmark-excel"></i> {% trans "Export Excel" %}
+        </a>
+    </div>
+</div>
+
+<!-- Tabs -->
+<ul class="nav nav-tabs mb-4 border-0">
+    <li class="nav-item">
+        <a class="nav-link fw-semibold border-0 shadow-sm rounded-top-4 me-1" href="{% url 'reports:list' %}">
+            <i class="bi bi-bar-chart-line me-1"></i>{% trans "General Reports" %}
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active fw-semibold border-0 shadow-sm rounded-top-4" href="{% url 'reports:discovery' %}">
+            <i class="bi bi-calendar-check me-1"></i>{% trans "Discovery Reports" %}
+        </a>
+    </li>
+</ul>
+
+<!-- Filter Card -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-body">
+        <form method="GET" class="row g-2 align-items-end">
+            <div class="col-12 col-md-3">
+                <label class="form-label small fw-semibold text-muted mb-1">{% trans "Search" %}</label>
+                <input type="text" name="search" class="form-control form-control-sm" placeholder="{% trans 'Search NCR, contract, project, engineer...' %}" value="{{ request.GET.search|default:'' }}">
+            </div>
+            <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold text-muted mb-1">{% trans "Status" %}</label>
+                <select name="status" class="form-select form-select-sm">
+                    <option value="">{% trans "All" %}</option>
+                    {% for key, label in status_choices %}
+                    <option value="{{ key }}" {% if request.GET.status == key %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold text-muted mb-1">{% trans "Priority" %}</label>
+                <select name="priority" class="form-select form-select-sm">
+                    <option value="">{% trans "All" %}</option>
+                    {% for pl in priority_levels %}
+                    <option value="{{ pl.priority }}" {% if request.GET.priority == pl.priority %}selected{% endif %}>{{ pl.name_ar|default:pl.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold text-muted mb-1">{% trans "From" %}</label>
+                <input type="date" name="date_from" class="form-control form-control-sm" value="{{ request.GET.date_from|default:default_date_from }}">
+            </div>
+            <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold text-muted mb-1">{% trans "To" %}</label>
+                <input type="date" name="date_to" class="form-control form-control-sm" value="{{ request.GET.date_to|default:default_date_to }}">
+            </div>
+            <div class="col-12 col-md-1 d-flex gap-1">
+                <button type="submit" class="btn btn-primary btn-sm w-100"><i class="bi bi-funnel"></i></button>
+                <a href="{% url 'reports:discovery' %}" class="btn btn-outline-secondary btn-sm w-100"><i class="bi bi-x-lg"></i></a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- KPI Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-2">
+        <div class="card border-0 shadow-sm rounded-4 text-center h-100">
+            <div class="card-body py-3">
+                <div class="text-muted small fw-semibold">{% trans "Total NCR" %}</div>
+                <div class="fs-3 fw-bold text-primary">{{ total }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-2">
+        <div class="card border-0 shadow-sm rounded-4 text-center h-100">
+            <div class="card-body py-3">
+                <div class="text-muted small fw-semibold">{% trans "Open" %}</div>
+                <div class="fs-3 fw-bold text-warning">{{ open_count }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-2">
+        <div class="card border-0 shadow-sm rounded-4 text-center h-100">
+            <div class="card-body py-3">
+                <div class="text-muted small fw-semibold">{% trans "In Progress" %}</div>
+                <div class="fs-3 fw-bold text-info">{{ in_progress_count }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-2">
+        <div class="card border-0 shadow-sm rounded-4 text-center h-100">
+            <div class="card-body py-3">
+                <div class="text-muted small fw-semibold">{% trans "Closed" %}</div>
+                <div class="fs-3 fw-bold text-success">{{ closed_count }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-2">
+        <div class="card border-0 shadow-sm rounded-4 text-center h-100">
+            <div class="card-body py-3">
+                <div class="text-muted small fw-semibold">{% trans "Critical" %}</div>
+                <div class="fs-3 fw-bold text-danger">{{ critical_count }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-2">
+        <div class="card border-0 shadow-sm rounded-4 text-center h-100">
+            <div class="card-body py-3">
+                <div class="text-muted small fw-semibold">{% trans "High" %}</div>
+                <div class="fs-3 fw-bold text-warning">{{ high_count }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 text-center h-100">
+            <div class="card-body py-3">
+                <div class="text-muted small fw-semibold">{% trans "Delayed Stages" %}</div>
+                <div class="fs-3 fw-bold text-danger">{{ delayed_stages }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 text-center h-100">
+            <div class="card-body py-3">
+                <div class="text-muted small fw-semibold">{% trans "Avg Efficiency" %}</div>
+                <div class="fs-3 fw-bold text-success">{{ avg_efficiency }}%</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 text-center h-100">
+            <div class="card-body py-3">
+                <div class="text-muted small fw-semibold">{% trans "Overall Eff" %}</div>
+                <div class="fs-3 fw-bold text-primary">{{ overall_eff }}%</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 text-center h-100">
+            <div class="card-body py-3">
+                <div class="text-muted small fw-semibold">{% trans "Date Range" %}</div>
+                <div class="small fw-bold mt-1">
+                    {{ date_range.min_date|date:"Y-m-d"|default:'-' }} <i class="bi bi-arrow-right mx-1"></i> {{ date_range.max_date|date:"Y-m-d"|default:'-' }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-transparent border-0 pt-3 pb-0">
+                <h6 class="fw-bold mb-0"><i class="bi bi-pie-chart me-1"></i>{% trans "Priority Distribution" %}</h6>
+            </div>
+            <div class="card-body">
+                <canvas id="priorityChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-transparent border-0 pt-3 pb-0">
+                <h6 class="fw-bold mb-0"><i class="bi bi-bar-chart me-1"></i>{% trans "Status Distribution" %}</h6>
+            </div>
+            <div class="card-body">
+                <canvas id="statusChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-transparent border-0 pt-3 pb-0">
+                <h6 class="fw-bold mb-0"><i class="bi bi-graph-up me-1"></i>{% trans "Monthly Trend (by Discovery)" %}</h6>
+            </div>
+            <div class="card-body">
+                <canvas id="trendChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delay Report -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-header bg-transparent border-0 pt-3">
+        <h6 class="fw-bold mb-0"><i class="bi bi-clock-history me-1"></i>{% trans "NCR Delay from Discovery" %}</h6>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light small">
+                    <tr>
+                        <th class="ps-4">{% trans "NCR #" %}</th>
+                        <th>{% trans "Project" %}</th>
+                        <th class="text-center">{% trans "Priority" %}</th>
+                        <th class="text-center">{% trans "Discovery Date" %}</th>
+                        <th class="text-center">{% trans "Planned" %}</th>
+                        <th class="text-center">{% trans "Actual" %}</th>
+                        <th class="text-center">{% trans "Delay / Saved" %}</th>
+                        <th class="text-center">{% trans "Eff. Priority" %}</th>
+                        <th class="text-center pe-4">{% trans "Status" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in delay_report %}
+                    <tr>
+                        <td class="ps-4"><a href="{% url 'ncr:detail' item.ncr.pk %}" class="fw-semibold text-decoration-none">{{ item.ncr.ncr_number }}</a></td>
+                        <td>{{ item.ncr.project_name }}</td>
+                        <td class="text-center"><span class="badge rounded-pill {{ item.ncr.priority_badge_class }}" style="{{ item.ncr.priority_badge_style }}">{{ item.ncr.priority_display }}</span></td>
+                        <td class="text-center small">{{ item.ncr.discovery_date|date:"Y-m-d" }}</td>
+                        <td class="text-center">{{ item.total_planned }}</td>
+                        <td class="text-center">{{ item.total_actual }}</td>
+                        <td class="text-center">
+                            {% if item.delay_days > 0 %}
+                            <span class="badge bg-danger rounded-pill">+{{ item.delay_days }}</span>
+                            {% elif item.saved_days > 0 %}
+                            <span class="badge bg-success rounded-pill">-{{ item.saved_days }}</span>
+                            {% else %}
+                            <span class="badge bg-secondary rounded-pill">0</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center"><span class="badge rounded-pill {{ item.effective_priority_badge }}" style="{{ item.effective_priority_badge_style }}">{{ item.effective_priority }}</span></td>
+                        <td class="text-center pe-4">
+                            {% if item.ncr.status == 'OPEN' %}<span class="badge bg-warning rounded-pill">{% trans "Open" %}</span>
+                            {% elif item.ncr.status == 'IN_PROGRESS' %}<span class="badge bg-info rounded-pill">{% trans "In Progress" %}</span>
+                            {% elif item.ncr.status == 'CLOSED' %}<span class="badge bg-success rounded-pill">{% trans "Closed" %}</span>
+                            {% else %}<span class="badge bg-secondary rounded-pill">{{ item.ncr.get_status_display }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="9" class="text-center text-muted py-4">{% trans "No NCRs found" %}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Stage Performance & Top Engineers -->
+<div class="row g-3 mb-4">
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-transparent border-0 pt-3 pb-0">
+                <h6 class="fw-bold mb-0"><i class="bi bi-layers me-1"></i>{% trans "Stage Performance" %}</h6>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light small">
+                            <tr>
+                                <th class="ps-4">{% trans "Stage" %}</th>
+                                <th class="text-center">{% trans "Total" %}</th>
+                                <th class="text-center">{% trans "Excellent" %}</th>
+                                <th class="text-center">{% trans "Good" %}</th>
+                                <th class="text-center">{% trans "Delayed" %}</th>
+                                <th class="text-center">{% trans "Avg Eff" %}</th>
+                                <th class="text-center pe-4">{% trans "Delay (Days)" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for s in stage_perf %}
+                            <tr>
+                                <td class="ps-4 fw-medium">{{ s.stage__name_ar|default:s.stage__name }}</td>
+                                <td class="text-center">{{ s.total }}</td>
+                                <td class="text-center text-success fw-semibold">{{ s.excellent }}</td>
+                                <td class="text-center text-primary fw-semibold">{{ s.good }}</td>
+                                <td class="text-center text-danger fw-semibold">{{ s.delayed }}</td>
+                                <td class="text-center">
+                                    <span class="badge {% if s.avg_eff >= 80 %}bg-success{% elif s.avg_eff >= 50 %}bg-warning{% else %}bg-danger{% endif %} rounded-pill">{{ s.avg_eff|floatformat:1 }}%</span>
+                                </td>
+                                <td class="text-center pe-4">{{ s.total_delay|default:0 }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="7" class="text-center text-muted py-4">{% trans "No data" %}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-transparent border-0 pt-3 pb-0">
+                <h6 class="fw-bold mb-0"><i class="bi bi-people me-1"></i>{% trans "Top Engineers" %}</h6>
+            </div>
+            <div class="card-body">
+                {% for e in engineer_perf %}
+                <div class="d-flex justify-content-between align-items-center mb-2 py-1 border-bottom border-light">
+                    <span class="fw-medium"><i class="bi bi-person-circle text-muted me-2"></i>{{ e.name }}</span>
+                    <div>
+                        <span class="badge bg-primary rounded-pill me-1">{{ e.count }} {% trans "NCRs" %}</span>
+                        <span class="badge {% if e.avg_eff >= 80 %}bg-success{% elif e.avg_eff >= 50 %}bg-warning{% else %}bg-danger{% endif %} rounded-pill">{{ e.avg_eff }}%</span>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="text-center text-muted py-4">{% trans "No data" %}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NCR Table -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-header bg-transparent border-0 pt-3">
+        <h6 class="fw-bold mb-0"><i class="bi bi-table me-1"></i>{% trans "NCR List" %}</h6>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light small">
+                    <tr>
+                        <th class="ps-4">{% trans "NCR #" %}</th>
+                        <th>{% trans "Project / Customer" %}</th>
+                        <th class="text-center">{% trans "Priority" %}</th>
+                        <th class="text-center">{% trans "Status" %}</th>
+                        <th>{% trans "Engineer" %}</th>
+                        <th class="text-center">{% trans "Discovery Date" %}</th>
+                        <th class="text-center pe-4">{% trans "Closed Date" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ncr in ncrs %}
+                    <tr>
+                        <td class="ps-4"><a href="{% url 'ncr:detail' ncr.pk %}" class="fw-semibold text-decoration-none">{{ ncr.ncr_number }}</a></td>
+                        <td>{{ ncr.project_name }}</td>
+                        <td class="text-center"><span class="badge rounded-pill {{ ncr.priority_badge_class }}" style="{{ ncr.priority_badge_style }}">{{ ncr.priority_display }}</span></td>
+                        <td class="text-center">
+                            {% if ncr.status == 'OPEN' %}<span class="badge bg-warning rounded-pill">{% trans "Open" %}</span>
+                            {% elif ncr.status == 'IN_PROGRESS' %}<span class="badge bg-info rounded-pill">{% trans "In Progress" %}</span>
+                            {% elif ncr.status == 'CLOSED' %}<span class="badge bg-success rounded-pill">{% trans "Closed" %}</span>
+                            {% else %}<span class="badge bg-secondary rounded-pill">{{ ncr.get_status_display }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ ncr.engineer.name|default:'-' }}</td>
+                        <td class="text-center small">{{ ncr.discovery_date|date:"Y-m-d" }}</td>
+                        <td class="text-center pe-4 small">{{ ncr.closed_at|date:"Y-m-d"|default:'-' }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="7" class="text-center text-muted py-4">{% trans "No NCRs found" %}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% if ncr_page.paginator.num_pages > 1 %}
+    <div class="card-footer bg-transparent border-0 pt-0">
+        <nav>
+            <ul class="pagination pagination-sm justify-content-center mb-0 mt-2">
+                {% if ncr_page.has_previous %}
+                <li class="page-item"><a class="page-link" href="?{% url_replace request 'page' ncr_page.previous_page_number %}">{% trans "Prev" %}</a></li>
+                {% endif %}
+                {% for p in ncr_page.paginator.page_range %}
+                <li class="page-item {% if p == ncr_page.number %}active{% endif %}"><a class="page-link" href="?{% url_replace request 'page' p %}">{{ p }}</a></li>
+                {% endfor %}
+                {% if ncr_page.has_next %}
+                <li class="page-item"><a class="page-link" href="?{% url_replace request 'page' ncr_page.next_page_number %}">{% trans "Next" %}</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+        <div class="text-center text-muted small mt-1">{% blocktrans with start=ncr_page.start_index end=ncr_page.end_index total=ncr_page.paginator.count %}Showing {{ start }}-{{ end }} of {{ total }}{% endblocktrans %}</div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script>
+var priorityCtx = document.getElementById('priorityChart');
+if (priorityCtx) {
+    new Chart(priorityCtx, {
+        type: 'doughnut',
+        data: {
+            labels: [{% for s in priority_stats %}'{{ s.priority }}',{% endfor %}],
+            datasets: [{
+                data: [{% for s in priority_stats %}{{ s.count }},{% endfor %}],
+                backgroundColor: [{% for c in priority_colors %}'{{ c }}',{% endfor %}],
+                borderWidth: 0,
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 8 } } } }
+    });
+}
+var statusCtx = document.getElementById('statusChart');
+if (statusCtx) {
+    new Chart(statusCtx, {
+        type: 'bar',
+        data: {
+            labels: [{% for s in status_stats %}'{{ s.status }}',{% endfor %}],
+            datasets: [{
+                label: '{% trans "NCRs" %}',
+                data: [{% for s in status_stats %}{{ s.count }},{% endfor %}],
+                backgroundColor: ['#ffc107', '#0dcaf0', '#198754'],
+                borderRadius: 4,
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+    });
+}
+var trendCtx = document.getElementById('trendChart');
+if (trendCtx) {
+    new Chart(trendCtx, {
+        type: 'line',
+        data: {
+            labels: [{% for m in monthly_stats %}'{{ m.month }}',{% endfor %}],
+            datasets: [{
+                label: '{% trans "NCRs" %}',
+                data: [{% for m in monthly_stats %}{{ m.count }},{% endfor %}],
+                borderColor: '#0d6efd',
+                backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                fill: true,
+                tension: 0.3,
+                pointRadius: 3,
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+    });
+}
+</script>
+{% endblock %}

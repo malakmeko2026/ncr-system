@@ -1,0 +1,902 @@
+{% extends 'base.html' %}
+{% load i18n static ncr_extras %}
+
+{% block title %}{% trans "Permissions Management" %} - {% trans "NCR" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <h4 class="fw-bold mb-0"><i class="bi bi-shield-lock"></i> {% trans "Permissions Management" %}</h4>
+        <small class="text-muted">{% trans "Manage users, roles, permission groups, and access matrices" %}</small>
+    </div>
+    <a href="{% url 'settings:dashboard' %}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> {% trans "Back to Settings" %}
+    </a>
+</div>
+
+<!-- ============ TABS NAV ============ -->
+<ul class="nav nav-tabs card-header-tabs mb-4" id="permTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="users-tab" data-bs-toggle="tab" data-bs-target="#users-panel" type="button" role="tab">
+            <i class="bi bi-people"></i> {% trans "Users" %} <span class="badge bg-primary rounded-pill ms-1">{{ users|length }}</span>
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="roles-tab" data-bs-toggle="tab" data-bs-target="#roles-panel" type="button" role="tab">
+            <i class="bi bi-shield-lock"></i> {% trans "Roles & Permissions" %} <span class="badge bg-secondary rounded-pill ms-1">{{ roles|length }}</span>
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="groups-tab" data-bs-toggle="tab" data-bs-target="#groups-panel" type="button" role="tab">
+            <i class="bi bi-layers"></i> {% trans "Groups" %} <span class="badge bg-info rounded-pill ms-1">{{ groups|length }}</span>
+        </button>
+    </li>
+</ul>
+
+<div class="tab-content" id="permTabsContent">
+
+<!-- ======================================================================= -->
+<!-- ============================= USERS TAB =============================== -->
+<!-- ======================================================================= -->
+<div class="tab-pane fade show active" id="users-panel" role="tabpanel">
+
+    <!-- Role Summary Cards -->
+    <div class="row g-2 mb-4">
+        {% for role in roles %}
+        <div class="col-md-2 col-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100 text-center">
+                <div class="card-body py-3">
+                    <a href="{% url 'settings:role_detail' role.code %}" class="text-decoration-none text-dark stretched-link">
+                        <h6 class="fw-bold mb-1">{{ role.display_name }}</h6>
+                    </a>
+                    <span class="badge bg-primary fs-6">{{ role_stats|dict_key:role.code|dict_key:'users'|default:0 }}</span>
+                    <small class="d-block text-muted">{% trans "users" %}</small>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-md-2 col-6 d-flex align-items-stretch">
+            <button class="btn btn-outline-primary border-2 border-dashed rounded-4 h-100 w-100 py-4" data-bs-toggle="modal" data-bs-target="#addRoleModal">
+                <i class="bi bi-plus-circle"></i> {% trans "Add Role" %}
+            </button>
+        </div>
+        {% endfor %}
+        <div class="col-md-2 col-6 d-flex align-items-stretch">
+            <button class="btn btn-outline-primary border-2 border-dashed rounded-4 h-100 w-100 py-4" data-bs-toggle="modal" data-bs-target="#addRoleModal" title="{% trans 'Add Role' %}">
+                <i class="bi bi-plus-circle"></i> <small>{% trans "Role" %}</small>
+            </button>
+        </div>
+    </div>
+
+    <!-- Users Table Card -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-header bg-white border-0 pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <h5 class="fw-bold mb-0"><i class="bi bi-people"></i> {% trans "Users" %}</h5>
+                <small class="text-muted">{% trans "Manage user accounts, roles, and permissions" %}</small>
+            </div>
+            <div class="d-flex gap-2">
+                <input type="text" id="userSearch" class="form-control form-control-sm" placeholder="{% trans 'Search users...' %}" style="min-width:200px;" oninput="filterTable('userSearch', 'userTable')">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addUserModal">
+                    <i class="bi bi-plus-circle"></i> {% trans "Add User" %}
+                </button>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" id="userTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>{% trans "Username" %}</th>
+                            <th>{% trans "Full Name" %}</th>
+                            <th>{% trans "Email" %}</th>
+                            <th>{% trans "Role" %}</th>
+                            <th>{% trans "Status" %}</th>
+                            <th>{% trans "Staff" %}</th>
+                            <th class="text-end">{% trans "Actions" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in users %}
+                        <tr class="user-row">
+                            <td class="fw-semibold small">
+                                <a href="{% url 'settings:user_detail' u.pk %}" class="text-decoration-none">{{ u.username }}</a>
+                            </td>
+                            <td class="small">{{ u.get_full_name|default:"-" }}</td>
+                            <td><small class="text-muted">{{ u.email|default:"-" }}</small></td>
+                            <td>
+                                {% if u.role %}
+                                <span class="badge bg-info small">{{ u.role.display_name }}</span>
+                                {% else %}
+                                <span class="badge bg-light text-muted small">{% trans "None" %}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if u.is_active %}
+                                <span class="badge bg-success small">{% trans "Active" %}</span>
+                                {% else %}
+                                <span class="badge bg-secondary small">{% trans "Inactive" %}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if u.is_staff %}
+                                <i class="bi bi-check-circle-fill text-success"></i>
+                                {% else %}
+                                <i class="bi bi-x-circle-fill text-muted"></i>
+                                {% endif %}
+                            </td>
+                            <td class="text-end">
+                                <div class="d-flex gap-1 justify-content-end">
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editUserModal{{ u.pk }}" title="{% trans 'Edit' %}">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <form method="post" action="{% url 'settings:user_toggle_active' u.pk %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-warning" title="{% if u.is_active %}{% trans 'Deactivate' %}{% else %}{% trans 'Activate' %}{% endif %}">
+                                            <i class="bi {% if u.is_active %}bi-pause-circle{% else %}bi-play-circle{% endif %}"></i>
+                                        </button>
+                                    </form>
+                                    {% if u != request.user %}
+                                    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteUserModal{{ u.pk }}" title="{% trans 'Delete' %}">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="7" class="text-center text-muted py-4">{% trans "No users found." %}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- ======================== ROLES & PERMISSIONS TAB ====================== -->
+<!-- ======================================================================= -->
+<div class="tab-pane fade" id="roles-panel" role="tabpanel">
+
+    <!-- Role Cards -->
+    <div class="row g-2 mb-4">
+        {% for role in roles %}
+        <div class="col-md-2 col-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100 text-center {% if not role.is_active %}opacity-50{% endif %}">
+                <div class="card-body py-3">
+                    <a href="{% url 'settings:role_detail' role.code %}" class="text-decoration-none text-dark stretched-link">
+                        <h6 class="fw-bold mb-1">{{ role.display_name }}</h6>
+                    </a>
+                    <span class="badge bg-primary fs-6">{{ role_stats|dict_key:role.code|dict_key:'users'|default:0 }}</span>
+                    <small class="d-block text-muted">{% trans "users" %}</small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Stage Permissions Matrix -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-header bg-white border-0 pt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <h5 class="fw-bold mb-0"><i class="bi bi-diagram-3"></i> {% trans "Stage Permissions" %}</h5>
+                <small class="text-muted">{% trans "View / Complete / Assign permissions per stage and role" %}</small>
+            </div>
+            <span class="badge bg-light text-muted">{% trans "V = View, C = Complete, A = Assign" %}</span>
+        </div>
+        <div class="card-body p-0">
+            <form method="post" action="{% url 'settings:update_stage_permissions' %}">
+                {% csrf_token %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="fw-semibold">{% trans "Stage" %}</th>
+                                {% for role in roles %}
+                                <th colspan="3" class="text-center border-start fw-semibold small">{{ role.display_name }}</th>
+                                {% endfor %}
+                            </tr>
+                            <tr>
+                                <th></th>
+                                {% for role in roles %}
+                                <th class="text-center small fw-normal text-muted border-start">V</th>
+                                <th class="text-center small fw-normal text-muted">C</th>
+                                <th class="text-center small fw-normal text-muted">A</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for stage in stages %}
+                            <tr>
+                                <td class="fw-semibold small">{{ stage.display_name }}</td>
+                                {% for role in roles %}
+                                {% with perm=stage_perms|dict_key:stage.pk|dict_key:role.code %}
+                                <td class="text-center border-start">
+                                    <div class="form-check form-switch d-inline-block mb-0">
+                                        <input type="checkbox" name="view_{{ stage.pk }}_{{ role.code }}" class="form-check-input" role="switch"
+                                            {% if perm and perm.view %}checked{% endif %}>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <div class="form-check form-switch d-inline-block mb-0">
+                                        <input type="checkbox" name="complete_{{ stage.pk }}_{{ role.code }}" class="form-check-input" role="switch"
+                                            {% if perm and perm.complete %}checked{% endif %}>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <div class="form-check form-switch d-inline-block mb-0">
+                                        <input type="checkbox" name="assign_{{ stage.pk }}_{{ role.code }}" class="form-check-input" role="switch"
+                                            {% if perm and perm.assign %}checked{% endif %}>
+                                    </div>
+                                </td>
+                                {% endwith %}
+                                {% endfor %}
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="{{ roles|length|mul:3|add:1 }}" class="text-center py-3 text-muted">{% trans "No stages defined" %}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-3 border-top">
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="bi bi-check-lg"></i> {% trans "Save Stage Permissions" %}
+                    </button>
+                    <small class="text-muted ms-2">{% trans "Staff users bypass all restrictions" %}</small>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Module Permissions Matrix -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-header bg-white border-0 pt-3">
+            <h5 class="fw-bold mb-0"><i class="bi bi-grid-3x3-gap"></i> {% trans "Module Permissions" %}</h5>
+            <small class="text-muted">{% trans "Control which roles can access each module" %}</small>
+        </div>
+        <div class="card-body p-0">
+            <form method="post" action="{% url 'settings:update_module_permissions' %}">
+                {% csrf_token %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="fw-semibold">{% trans "Module" %}</th>
+                                {% for role in roles %}
+                                <th class="text-center border-start fw-semibold small">{{ role.display_name }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for module_key, module_label in MODULE_CHOICES %}
+                            <tr>
+                                <td class="fw-semibold small">{{ module_label }}</td>
+                                {% for role in roles %}
+                                <td class="text-center border-start">
+                                    <div class="form-check form-switch d-inline-block mb-0">
+                                        <input type="checkbox" name="access_{{ role.code }}_{{ module_key }}" class="form-check-input" role="switch"
+                                            {% if module_perms|dict_key:role.code|dict_key:module_key %}checked{% endif %}>
+                                    </div>
+                                </td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-3 border-top">
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="bi bi-check-lg"></i> {% trans "Save Module Permissions" %}
+                    </button>
+                    <small class="text-muted ms-2">{% trans "Staff users bypass all module restrictions" %}</small>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Widget Permissions Matrix -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-header bg-white border-0 pt-3">
+            <h5 class="fw-bold mb-0"><i class="bi bi-widgets"></i> {% trans "Dashboard Widget Permissions" %}</h5>
+            <small class="text-muted">{% trans "Control widget visibility per role" %}</small>
+        </div>
+        <div class="card-body p-0">
+            <form method="post" action="{% url 'settings:update_dashboard_permissions' %}">
+                {% csrf_token %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="fw-semibold">{% trans "Widget" %}</th>
+                                {% for role in roles %}
+                                <th class="text-center border-start fw-semibold small">{{ role.display_name }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for widget_key, widget_label in DASHBOARD_WIDGET_CHOICES %}
+                            <tr>
+                                <td class="fw-semibold small">{{ widget_label }}</td>
+                                {% for role in roles %}
+                                <td class="text-center border-start">
+                                    <div class="form-check form-switch d-inline-block mb-0">
+                                        <input type="checkbox" name="dash_{{ role.code }}_{{ widget_key }}" class="form-check-input" role="switch"
+                                            {% if dashboard_perms|dict_key:role.code|dict_key:widget_key %}checked{% endif %}>
+                                    </div>
+                                </td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-3 border-top">
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="bi bi-check-lg"></i> {% trans "Save Dashboard Permissions" %}
+                    </button>
+                    <small class="text-muted ms-2">{% trans "Staff users see all dashboard sections" %}</small>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Approval Permissions Matrix -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-header bg-white border-0 pt-3">
+            <h5 class="fw-bold mb-0"><i class="bi bi-check2-square"></i> {% trans "Approval Permissions" %}</h5>
+            <small class="text-muted">{% trans "Control which roles can approve each approval type" %}</small>
+        </div>
+        <div class="card-body p-0">
+            <form method="post" action="{% url 'settings:update_approval_permissions' %}">
+                {% csrf_token %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="fw-semibold">{% trans "Approval Type" %}</th>
+                                {% for role in roles %}
+                                <th class="text-center border-start fw-semibold small">{{ role.display_name }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for approval_key, approval_label in APPROVAL_CHOICES %}
+                            <tr>
+                                <td class="fw-semibold small">{{ approval_label }}</td>
+                                {% for role in roles %}
+                                <td class="text-center border-start">
+                                    <div class="form-check form-switch d-inline-block mb-0">
+                                        <input type="checkbox" name="apr_{{ role.code }}_{{ approval_key }}" class="form-check-input" role="switch"
+                                            {% if approval_perms|dict_key:role.code|dict_key:approval_key %}checked{% endif %}>
+                                    </div>
+                                </td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-3 border-top">
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="bi bi-check-lg"></i> {% trans "Save Approval Permissions" %}
+                    </button>
+                    <small class="text-muted ms-2">{% trans "Staff users can approve all types" %}</small>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- ============================= GROUPS TAB ============================== -->
+<!-- ======================================================================= -->
+<div class="tab-pane fade" id="groups-panel" role="tabpanel">
+
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-header bg-white border-0 pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <h5 class="fw-bold mb-0"><i class="bi bi-layers"></i> {% trans "Permission Groups" %}</h5>
+                <small class="text-muted">{% trans "Manage Django auth groups and assign permissions" %}</small>
+            </div>
+            <div class="d-flex gap-2">
+                <input type="text" id="groupSearch" class="form-control form-control-sm" placeholder="{% trans 'Search groups...' %}" style="min-width:200px;" oninput="filterTable('groupSearch', 'groupTable')">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addGroupModal">
+                    <i class="bi bi-plus-circle"></i> {% trans "Add Group" %}
+                </button>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" id="groupTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>{% trans "Name" %}</th>
+                            <th>{% trans "Users" %}</th>
+                            <th>{% trans "Permissions" %}</th>
+                            <th class="text-end">{% trans "Actions" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for g in groups %}
+                        <tr class="group-row">
+                            <td class="fw-semibold small">{{ g.name }}</td>
+                            <td><span class="badge bg-secondary small">{{ g.user_count }}</span></td>
+                            <td><small class="text-muted">{{ g.permissions.count }} {% trans "perms" %}</small></td>
+                            <td class="text-end">
+                                <div class="d-flex gap-1 justify-content-end">
+                                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editGroupModal{{ g.pk }}" title="{% trans 'Edit' %}">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteGroupModal{{ g.pk }}" title="{% trans 'Delete' %}">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-center text-muted py-4">{% trans "No groups defined." %}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div><!-- /tab-content -->
+
+<!-- ======================================================================= -->
+<!-- ============================ ADD USER MODAL =========================== -->
+<!-- ======================================================================= -->
+<div class="modal fade" id="addUserModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-person-plus"></i> {% trans "Add User" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="{% url 'settings:user_create' %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Username" %} <span class="text-danger">*</span></label>
+                            <input type="text" name="username" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Email" %}</label>
+                            <input type="email" name="email" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "First Name" %}</label>
+                            <input type="text" name="first_name" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Last Name" %}</label>
+                            <input type="text" name="last_name" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Password" %} <span class="text-danger">*</span></label>
+                            <input type="password" name="password1" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Confirm Password" %} <span class="text-danger">*</span></label>
+                            <input type="password" name="password2" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Role" %}</label>
+                            <select name="role" class="form-select form-select-sm">
+                                <option value="">---</option>
+                                {% for role in roles %}
+                                <option value="{{ role.code }}">{{ role.display_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Phone" %}</label>
+                            <input type="text" name="phone" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Department" %}</label>
+                            <input type="text" name="department" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6 d-flex align-items-end gap-3 pb-1">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="is_staff" id="addUserIsStaff">
+                                <label class="form-check-label small" for="addUserIsStaff">{% trans "Staff Status" %}</label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="is_active" id="addUserIsActive" checked>
+                                <label class="form-check-label small" for="addUserIsActive">{% trans "Active" %}</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <hr class="my-1">
+                            <label class="form-label small fw-semibold text-primary"><i class="bi bi-check2-square"></i> {% trans "Quality Approval Permissions" %}</label>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="can_approve_quality" id="addUserCanApproveQuality">
+                                        <label class="form-check-label small" for="addUserCanApproveQuality">{% trans "Can Approve Quality Manager" %}</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="can_approve_project" id="addUserCanApproveProject">
+                                        <label class="form-check-label small" for="addUserCanApproveProject">{% trans "Can Approve Project Manager" %}</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="can_approve_direct" id="addUserCanApproveDirect">
+                                        <label class="form-check-label small" for="addUserCanApproveDirect">{% trans "Can Approve Direct Manager" %}</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="can_edit_quality_details" id="addUserCanEditQuality">
+                                        <label class="form-check-label small" for="addUserCanEditQuality">{% trans "Can Edit Quality Details" %}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <small class="text-muted d-block mt-1">{% trans "These override role-based approval permissions for this user" %}</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-primary btn-sm">{% trans "Create User" %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- =========================== EDIT USER MODALS ========================== -->
+<!-- ======================================================================= -->
+{% for u in users %}
+<div class="modal fade" id="editUserModal{{ u.pk }}" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-pencil"></i> {% trans "Edit User" %}: {{ u.username }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="{% url 'settings:user_update' u.pk %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Username" %} <span class="text-danger">*</span></label>
+                            <input type="text" name="username" value="{{ u.username }}" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Email" %}</label>
+                            <input type="email" name="email" value="{{ u.email }}" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "First Name" %}</label>
+                            <input type="text" name="first_name" value="{{ u.first_name }}" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Last Name" %}</label>
+                            <input type="text" name="last_name" value="{{ u.last_name }}" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Password" %}</label>
+                            <input type="password" name="password" class="form-control form-control-sm" placeholder="{% trans 'Leave blank to keep' %}">
+                            <small class="text-muted">{% trans "Leave blank to keep current" %}</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Role" %}</label>
+                            <select name="role" class="form-select form-select-sm">
+                                <option value="">---</option>
+                                {% for role in roles %}
+                                <option value="{{ role.code }}" {% if u.role and u.role.code == role.code %}selected{% endif %}>{{ role.display_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Phone" %}</label>
+                            <input type="text" name="phone" value="{{ u.phone }}" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">{% trans "Department" %}</label>
+                            <input type="text" name="department" value="{{ u.department }}" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-6 d-flex align-items-end gap-3 pb-1">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="is_staff" id="editUserStaff{{ u.pk }}" {% if u.is_staff %}checked{% endif %}>
+                                <label class="form-check-label small" for="editUserStaff{{ u.pk }}">{% trans "Staff Status" %}</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <hr class="my-1">
+                            <label class="form-label small fw-semibold text-primary"><i class="bi bi-check2-square"></i> {% trans "Quality Approval Permissions" %}</label>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="can_approve_quality" id="editUserCanApproveQuality{{ u.pk }}" {% if u.can_approve_quality %}checked{% endif %}>
+                                        <label class="form-check-label small" for="editUserCanApproveQuality{{ u.pk }}">{% trans "Can Approve Quality Manager" %}</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="can_approve_project" id="editUserCanApproveProject{{ u.pk }}" {% if u.can_approve_project %}checked{% endif %}>
+                                        <label class="form-check-label small" for="editUserCanApproveProject{{ u.pk }}">{% trans "Can Approve Project Manager" %}</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="can_approve_direct" id="editUserCanApproveDirect{{ u.pk }}" {% if u.can_approve_direct %}checked{% endif %}>
+                                        <label class="form-check-label small" for="editUserCanApproveDirect{{ u.pk }}">{% trans "Can Approve Direct Manager" %}</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="can_edit_quality_details" id="editUserCanEditQuality{{ u.pk }}" {% if u.can_edit_quality_details %}checked{% endif %}>
+                                        <label class="form-check-label small" for="editUserCanEditQuality{{ u.pk }}">{% trans "Can Edit Quality Details" %}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-primary btn-sm">{% trans "Save Changes" %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<!-- ======================================================================= -->
+<!-- ========================== DELETE USER MODALS ========================= -->
+<!-- ======================================================================= -->
+{% for u in users %}
+{% if u != request.user %}
+<div class="modal fade" id="deleteUserModal{{ u.pk }}" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title">{% trans "Confirm Delete" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <i class="bi bi-exclamation-triangle text-danger" style="font-size: 3rem;"></i>
+                <p class="mt-2 mb-1 fw-semibold">{% trans "Delete user" %} <strong>{{ u.username }}</strong>?</p>
+                <small class="text-danger">{% trans "This action cannot be undone." %}</small>
+            </div>
+            <div class="modal-footer border-0 justify-content-center">
+                <form method="post" action="{% url 'settings:user_delete' u.pk %}">
+                    {% csrf_token %}
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-danger btn-sm">{% trans "Delete" %}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endfor %}
+
+<!-- ======================================================================= -->
+<!-- ============================ ADD GROUP MODAL ========================== -->
+<!-- ======================================================================= -->
+<div class="modal fade" id="addGroupModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-plus-circle"></i> {% trans "Add Group" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="{% url 'settings:group_create' %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-medium">{% trans "Group Name" %} <span class="text-danger">*</span></label>
+                        <input type="text" name="name" class="form-control form-control-sm" required>
+                    </div>
+                    <label class="form-label small fw-medium d-flex justify-content-between align-items-center">
+                        <span>{% trans "Permissions" %}</span>
+                        <span class="text-muted small fw-normal">{% trans "Select the permissions for this group" %}</span>
+                    </label>
+                    <div class="table-responsive border rounded-3" style="max-height: 350px; overflow-y: auto;">
+                        <table class="table table-sm table-borderless mb-0">
+                            <thead class="table-light sticky-top">
+                                <tr class="small">
+                                    <th style="width:40px">
+                                        <input type="checkbox" id="selectAllPermsAdd" class="form-check-input"
+                                            onchange="document.querySelectorAll('#addGroupPerms input[type=checkbox]').forEach(c=>c.checked=this.checked)">
+                                    </th>
+                                    <th>{% trans "Model" %}</th>
+                                    <th>{% trans "Permission" %}</th>
+                                </tr>
+                            </thead>
+                            <tbody id="addGroupPerms">
+                                {% for perm in perms_all %}
+                                <tr>
+                                    <td><input type="checkbox" name="permissions" value="{{ perm.id }}" class="form-check-input"></td>
+                                    <td><small class="text-muted">{{ perm.content_type.model }}</small></td>
+                                    <td><small>{{ perm.name }}</small></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-primary btn-sm">{% trans "Create Group" %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- =========================== EDIT GROUP MODALS ========================= -->
+<!-- ======================================================================= -->
+{% for g in groups %}
+<div class="modal fade" id="editGroupModal{{ g.pk }}" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-pencil"></i> {% trans "Edit Group" %}: {{ g.name }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="{% url 'settings:group_update' g.pk %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-medium">{% trans "Group Name" %} <span class="text-danger">*</span></label>
+                        <input type="text" name="name" value="{{ g.name }}" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-medium">{% trans "Members" %}</label>
+                        <div class="table-responsive border rounded-3" style="max-height: 200px; overflow-y: auto;">
+                            <table class="table table-sm table-hover mb-0">
+                                <thead class="table-light sticky-top">
+                                    <tr>
+                                        <th style="width:40px">
+                                            <input type="checkbox" id="selectAllGroupUsers{{ g.pk }}" class="form-check-input"
+                                                onchange="document.querySelectorAll('#editGroupModal{{ g.pk }} input[name=\\'users\\']').forEach(function(c){c.checked=this.checked;},this)">
+                                        </th>
+                                        <th>{% trans "Username" %}</th>
+                                        <th>{% trans "Full Name" %}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for user in users %}
+                                    <tr>
+                                        <td><input type="checkbox" name="users" value="{{ user.pk }}" class="form-check-input"
+                                            {% if user in g.user_set.all %}checked{% endif %}></td>
+                                        <td class="small">{{ user.username }}</td>
+                                        <td class="small">{{ user.get_full_name|default:'-' }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <label class="form-label small fw-medium d-flex justify-content-between align-items-center">
+                        <span>{% trans "Permissions" %}</span>
+                        <span class="text-muted small fw-normal">{% trans "Select the permissions for this group" %}</span>
+                    </label>
+                    <div class="table-responsive border rounded-3" style="max-height: 250px; overflow-y: auto;">
+                        <table class="table table-sm table-borderless mb-0">
+                            <thead class="table-light sticky-top">
+                                <tr class="small">
+                                    <th style="width:40px">
+                                        <input type="checkbox" id="selectAllPermsEdit{{ g.pk }}" class="form-check-input"
+                                            onchange="document.querySelectorAll('#editGroupPerms{{ g.pk }} input[type=checkbox]').forEach(c=>c.checked=this.checked)">
+                                    </th>
+                                    <th>{% trans "Model" %}</th>
+                                    <th>{% trans "Permission" %}</th>
+                                </tr>
+                            </thead>
+                            <tbody id="editGroupPerms{{ g.pk }}">
+                                {% for perm in perms_all %}
+                                <tr>
+                                    <td><input type="checkbox" name="permissions" value="{{ perm.id }}" class="form-check-input"
+                                        {% if perm in g.permissions.all %}checked{% endif %}></td>
+                                    <td><small class="text-muted">{{ perm.content_type.model }}</small></td>
+                                    <td><small>{{ perm.name }}</small></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-primary btn-sm">{% trans "Save Changes" %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<!-- ======================================================================= -->
+<!-- ========================== DELETE GROUP MODALS ======================== -->
+<!-- ======================================================================= -->
+{% for g in groups %}
+<div class="modal fade" id="deleteGroupModal{{ g.pk }}" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title">{% trans "Confirm Delete" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <i class="bi bi-exclamation-triangle text-danger" style="font-size: 3rem;"></i>
+                <p class="mt-2 mb-1 fw-semibold">{% trans "Delete group" %} <strong>{{ g.name }}</strong>?</p>
+                <small class="text-danger">{% trans "This action cannot be undone." %}</small>
+            </div>
+            <div class="modal-footer border-0 justify-content-center">
+                <form method="post" action="{% url 'settings:group_delete' g.pk %}">
+                    {% csrf_token %}
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-danger btn-sm">{% trans "Delete" %}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<!-- ======================================================================= -->
+<!-- ============================ ADD ROLE MODAL =========================== -->
+<!-- ======================================================================= -->
+<div class="modal fade" id="addRoleModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-plus-circle"></i> {% trans "Add Role" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="{% url 'settings:permissions_role_create' %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <label class="form-label small fw-medium">{% trans "Role Code" %} <span class="text-danger">*</span></label>
+                        <input type="text" name="code" class="form-control form-control-sm" required placeholder="{% trans 'e.g. MANAGER' %}" style="text-transform:uppercase">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-medium">{% trans "English Name" %} <span class="text-danger">*</span></label>
+                        <input type="text" name="name" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-medium">{% trans "Arabic Name" %}</label>
+                        <input type="text" name="name_ar" class="form-control form-control-sm">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-primary btn-sm">{% trans "Create Role" %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Client-side table filter
+function filterTable(inputId, tableId) {
+    var input = document.getElementById(inputId);
+    var filter = input.value.toLowerCase();
+    var rows = document.getElementById(tableId).querySelectorAll('tbody tr');
+    rows.forEach(function(row) {
+        var text = row.textContent.toLowerCase();
+        row.style.display = text.indexOf(filter) > -1 ? '' : 'none';
+    });
+}
+</script>
+{% endblock %}

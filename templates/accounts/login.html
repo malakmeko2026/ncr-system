@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Login" %} - {% trans "NCR" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+body {
+    background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+    min-height: 100vh;
+}
+.login-card {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+}
+.login-header {
+    background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+    padding: 2rem;
+    text-align: center;
+}
+.login-header h3, .login-header p { color: white; }
+.login-header .icon-wrap {
+    width: 70px; height: 70px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 2rem; color: white;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center align-items-center" style="min-height: 100vh;">
+        <div class="col-md-5 col-lg-4">
+            <div class="card login-card shadow-lg">
+                <div class="login-header">
+                    <div class="icon-wrap mx-auto mb-3"><i class="bi bi-clipboard-check"></i></div>
+                    <h3 class="fw-bold mb-1">{% trans "NCR System" %}</h3>
+                    <p class="mb-0 opacity-75">{% trans "Sign in to your account" %}</p>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        {% if form.errors %}
+                        <div class="alert alert-danger d-flex align-items-center gap-2 py-2">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            <span>{% trans "Invalid username or password." %}</span>
+                        </div>
+                        {% endif %}
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">{% trans "Username" %}</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                {{ form.username }}
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold">{% trans "Password" %}</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                {{ form.password }}
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 btn-lg">
+                            <i class="bi bi-box-arrow-in-right"></i> {% trans "Sign In" %}
+                        </button>
+                    </form>
+                </div>
+                <div class="card-footer bg-white border-0 text-center py-3">
+                    <small class="text-muted">{% trans "NCR Tracking & Management System" %}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

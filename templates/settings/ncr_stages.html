@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{{ ncr.ncr_number }} - {% trans "Stage Management" %} - {% trans "NCR" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <a href="{% url 'settings:dashboard' %}#ncrs" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-right"></i> {% trans "Back to Admin" %}
+        </a>
+        <h4 class="fw-bold d-inline ms-2">
+            <i class="bi bi-diagram-3"></i> {% trans "Stages for" %} {{ ncr.ncr_number }}
+        </h4>
+        <span class="badge {{ ncr.priority_badge_class }} fs-6"{% if ncr.priority_badge_style %} style="{{ ncr.priority_badge_style }}"{% endif %}>
+            {{ ncr.priority_display }}
+        </span>
+        <span class="badge {% if ncr.status == 'OPEN' %}bg-warning{% elif ncr.status == 'IN_PROGRESS' %}bg-info{% else %}bg-success{% endif %} fs-6">
+            {{ ncr.get_status_display }}
+        </span>
+    </div>
+    <a href="{% url 'ncr:detail' ncr.pk %}" class="btn btn-primary btn-sm">
+        <i class="bi bi-eye"></i> {% trans "View NCR" %}
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body py-2">
+                <small class="text-muted">{% trans "Project" %}</small>
+                <p class="mb-0 fw-semibold">{{ ncr.project_name }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body py-2">
+                <small class="text-muted">{% trans "Engineer" %}</small>
+                <p class="mb-0 fw-semibold">{% if ncr.engineer %}{{ ncr.engineer.name }}{% else %}-{% endif %}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body py-2">
+                <small class="text-muted">{% trans "Discovery Date" %}</small>
+                <p class="mb-0 fw-semibold">{{ ncr.discovery_date|date:"Y-m-d"|default:'-' }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% for stage in stages %}
+<div class="card border-0 shadow-sm rounded-4 mb-3 {% if stage.is_completed %}border-success border-opacity-25{% endif %}">
+    <div class="card-header bg-white border-0 pt-3 d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-0">
+            <span class="badge bg-secondary me-1">{{ stage.stage.order }}</span>
+            {{ stage.stage.display_name }}
+            {% if stage.is_completed %}
+                <span class="badge bg-success">{% trans "Completed" %}</span>
+            {% else %}
+                <span class="badge bg-warning">{% trans "Pending" %}</span>
+            {% endif %}
+            {% if stage.stage.order == ncr.current_stage_order and not stage.is_completed %}
+                <span class="badge bg-primary">{% trans "Current" %}</span>
+            {% endif %}
+        </h5>
+        <div>
+            <small class="text-muted me-2">{% trans "Planned" %}: {{ stage.stage.planned_days }} {% trans "day" %}</small>
+            {% if stage.actual_days %}
+                <small class="text-muted">| {% trans "Actual" %}: {{ stage.actual_days }} {% trans "day" %}</small>
+            {% endif %}
+            {% if stage.delay_days > 0 %}
+                <span class="badge bg-danger">+{{ stage.delay_days }} {% trans "day" %}</span>
+            {% elif stage.saved_days > 0 %}
+                <span class="badge bg-success">-{{ stage.saved_days }} {% trans "day" %}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="card-body">
+        <!-- Save Form -->
+        <form method="post" action="{% url 'settings:ncr_stage_list' ncr.pk %}" class="mb-2">
+            {% csrf_token %}
+            <input type="hidden" name="stage_pk" value="{{ stage.pk }}">
+            <input type="hidden" name="action" value="save">
+            <div class="row g-2">
+                <div class="col-md-3">
+                    <label class="form-label small">{% trans "Start Date" %}</label>
+                    <input type="datetime-local" name="start_date" class="form-control form-control-sm"
+                           value="{% if stage.start_date %}{{ stage.start_date|date:'Y-m-d\\TH:i' }}{% endif %}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">{% trans "Installation End" %}</label>
+                    <input type="datetime-local" name="end_date" class="form-control form-control-sm"
+                           value="{% if stage.end_date %}{{ stage.end_date|date:'Y-m-d\\TH:i' }}{% endif %}">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small">{% trans "Assigned To" %}</label>
+                    <select name="assigned_to" class="form-select form-select-sm">
+                        <option value="">---</option>
+                        {% for u in users %}
+                        <option value="{{ u.pk }}" {% if stage.assigned_to and stage.assigned_to.pk == u.pk %}selected{% endif %}>{{ u.username }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <div class="form-check">
+                        <input type="checkbox" name="is_completed" class="form-check-input" id="completed{{ stage.pk }}"
+                               {% if stage.is_completed %}checked{% endif %}>
+                        <label class="form-check-label small" for="completed{{ stage.pk }}">{% trans "Completed" %}</label>
+                    </div>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary btn-sm w-100">
+                        <i class="bi bi-check-lg"></i> {% trans "Save" %}
+                    </button>
+                </div>
+                <div class="col-12">
+                    <label class="form-label small">{% trans "Remarks" %}</label>
+                    <textarea name="remarks" class="form-control form-control-sm" rows="2">{{ stage.remarks }}</textarea>
+                </div>
+            </div>
+            {% if stage.actual_days or stage.efficiency %}
+            <div class="row g-2 mt-2">
+                <div class="col-md-3">
+                    <small class="text-muted">{% trans "Actual Days" %}: <strong>{{ stage.actual_days }}</strong></small>
+                </div>
+                <div class="col-md-3">
+                    <small class="text-muted">{% trans "Delay Days" %}: <strong class="{% if stage.delay_days > 0 %}text-danger{% else %}text-success{% endif %}">{{ stage.delay_days }}</strong></small>
+                </div>
+                <div class="col-md-3">
+                    <small class="text-muted">{% trans "Saved Days" %}: <strong>{{ stage.saved_days }}</strong></small>
+                </div>
+                <div class="col-md-3">
+                    <small class="text-muted">{% trans "Efficiency" %}: <strong>{{ stage.efficiency|floatformat:1 }}%</strong></small>
+                </div>
+            </div>
+            {% endif %}
+        </form>
+        <!-- Quick Actions -->
+        <div class="d-flex gap-2 pt-2 border-top">
+            {% if not stage.is_completed %}
+            <form method="post" action="{% url 'settings:ncr_stage_list' ncr.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="stage_pk" value="{{ stage.pk }}">
+                <input type="hidden" name="action" value="complete">
+                <button type="submit" class="btn btn-success btn-sm" onclick="return confirm('{% trans "Force complete this stage now?" %}')">
+                    <i class="bi bi-check-circle"></i> {% trans "Force Complete" %}
+                </button>
+            </form>
+            {% else %}
+            <form method="post" action="{% url 'settings:ncr_stage_list' ncr.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="stage_pk" value="{{ stage.pk }}">
+                <input type="hidden" name="action" value="revert">
+                <button type="submit" class="btn btn-warning btn-sm" onclick="return confirm('{% trans "Revert this stage to pending? This will reset all performance data." %}')">
+                    <i class="bi bi-arrow-counterclockwise"></i> {% trans "Revert to Pending" %}
+                </button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% empty %}
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body text-center py-5 text-muted">
+        <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+        {% trans "No stages found for this NCR" %}
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}

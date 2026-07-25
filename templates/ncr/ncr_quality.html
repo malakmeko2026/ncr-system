@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% load static i18n ncr_extras %}
+
+{% block title %}{% trans "Quality Details" %} - {{ ncr.ncr_number }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <a href="{% url 'ncr:detail' ncr.pk %}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-right"></i> {% trans "Back to NCR" %}
+        </a>
+        <h4 class="fw-bold d-inline ms-2">{% trans "Quality Details" %} — {{ ncr.ncr_number }}</h4>
+    </div>
+</div>
+
+<form method="post">
+{% csrf_token %}
+
+<!-- 1. وصف عدم المطابقة والإجراء التصحيحي -->
+<div class="card border-0 shadow-sm rounded-4 mb-3">
+    <div class="card-header bg-white border-0 pt-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-card-text"></i> {% trans "NCR Description and Corrective Action" %}</h5>
+        <small class="text-muted">{% trans "Describe each observation and the corresponding corrective action" %}</small>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 60px;">#</th>
+                        <th>{% trans "Description" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="text-center fw-bold align-middle">1</td><td><textarea name="desc_1" class="form-control" rows="1" style="min-height:32px;resize:vertical;font-size:0.85rem;" {% if not can_edit %}readonly{% endif %}>{{ quality.desc_1 }}</textarea></td></tr>
+                    <tr><td class="text-center fw-bold align-middle">2</td><td><textarea name="desc_2" class="form-control" rows="1" style="min-height:32px;resize:vertical;font-size:0.85rem;" {% if not can_edit %}readonly{% endif %}>{{ quality.desc_2 }}</textarea></td></tr>
+                    <tr><td class="text-center fw-bold align-middle">3</td><td><textarea name="desc_3" class="form-control" rows="1" style="min-height:32px;resize:vertical;font-size:0.85rem;" {% if not can_edit %}readonly{% endif %}>{{ quality.desc_3 }}</textarea></td></tr>
+                    <tr><td class="text-center fw-bold align-middle">4</td><td><textarea name="desc_4" class="form-control" rows="1" style="min-height:32px;resize:vertical;font-size:0.85rem;" {% if not can_edit %}readonly{% endif %}>{{ quality.desc_4 }}</textarea></td></tr>
+                    <tr><td class="text-center fw-bold align-middle">5</td><td><textarea name="desc_5" class="form-control" rows="1" style="min-height:32px;resize:vertical;font-size:0.85rem;" {% if not can_edit %}readonly{% endif %}>{{ quality.desc_5 }}</textarea></td></tr>
+                    <tr><td class="text-center fw-bold align-middle">6</td><td><textarea name="desc_6" class="form-control" rows="1" style="min-height:32px;resize:vertical;font-size:0.85rem;" {% if not can_edit %}readonly{% endif %}>{{ quality.desc_6 }}</textarea></td></tr>
+                    <tr><td class="text-center fw-bold align-middle">7</td><td><textarea name="desc_7" class="form-control" rows="1" style="min-height:32px;resize:vertical;font-size:0.85rem;" {% if not can_edit %}readonly{% endif %}>{{ quality.desc_7 }}</textarea></td></tr>
+                    <tr><td class="text-center fw-bold align-middle">8</td><td><textarea name="desc_8" class="form-control" rows="1" style="min-height:32px;resize:vertical;font-size:0.85rem;" {% if not can_edit %}readonly{% endif %}>{{ quality.desc_8 }}</textarea></td></tr>
+                    <tr><td class="text-center fw-bold align-middle">9</td><td><textarea name="desc_9" class="form-control" rows="1" style="min-height:32px;resize:vertical;font-size:0.85rem;" {% if not can_edit %}readonly{% endif %}>{{ quality.desc_9 }}</textarea></td></tr>
+                    <tr><td class="text-center fw-bold align-middle">10</td><td><textarea name="desc_10" class="form-control" rows="1" style="min-height:32px;resize:vertical;font-size:0.85rem;" {% if not can_edit %}readonly{% endif %}>{{ quality.desc_10 }}</textarea></td></tr>
+                    <tr><td class="text-center fw-bold align-middle">11</td><td><textarea name="desc_11" class="form-control" rows="1" style="min-height:32px;resize:vertical;font-size:0.85rem;" {% if not can_edit %}readonly{% endif %}>{{ quality.desc_11 }}</textarea></td></tr>
+                    <tr><td class="text-center fw-bold align-middle">12</td><td><textarea name="desc_12" class="form-control" rows="1" style="min-height:32px;resize:vertical;font-size:0.85rem;" {% if not can_edit %}readonly{% endif %}>{{ quality.desc_12 }}</textarea></td></tr>
+                    <tr><td class="text-center fw-bold align-middle">13</td><td><textarea name="desc_13" class="form-control" rows="1" style="min-height:32px;resize:vertical;font-size:0.85rem;" {% if not can_edit %}readonly{% endif %}>{{ quality.desc_13 }}</textarea></td></tr>
+                    <tr><td class="text-center fw-bold align-middle">14</td><td><textarea name="desc_14" class="form-control" rows="1" style="min-height:32px;resize:vertical;font-size:0.85rem;" {% if not can_edit %}readonly{% endif %}>{{ quality.desc_14 }}</textarea></td></tr>
+                    <tr><td class="text-center fw-bold align-middle">15</td><td><textarea name="desc_15" class="form-control" rows="1" style="min-height:32px;resize:vertical;font-size:0.85rem;" {% if not can_edit %}readonly{% endif %}>{{ quality.desc_15 }}</textarea></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- 2. تكلفة المواد -->
+<div class="card border-0 shadow-sm rounded-4 mb-3">
+    <div class="card-header bg-white border-0 pt-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-coin"></i> {% trans "Material Cost" %}</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">{% trans "Cost of materials used for correction" %}</label>
+                <div class="input-group">
+                    <span class="input-group-text">K.D</span>
+                    <input type="text" name="material_cost" class="form-control" value="{{ quality.material_cost }}" {% if not can_edit %}readonly{% endif %}>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 3. القسم المسؤول -->
+<div class="card border-0 shadow-sm rounded-4 mb-3">
+    <div class="card-header bg-white border-0 pt-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-building"></i> {% trans "Responsible Department" %}</h5>
+        <small class="text-muted">{% trans "Select the department(s) responsible for the issue" %}</small>
+    </div>
+    <div class="card-body">
+        <div class="row g-2">
+            {% for dept_key, dept_label in DEPARTMENT_CHOICES %}
+            <div class="col-md-3">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" name="responsible_departments" value="{{ dept_key }}" id="dep_{{ dept_key|lower }}"
+                        {% if dept_key in selected_deps %}checked{% endif %}
+                        {% if not can_edit %}disabled{% endif %}>
+                    <label class="form-check-label" for="dep_{{ dept_key|lower }}">{{ dept_label }}</label>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- 4. الاعتماد -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-header bg-white border-0 pt-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-check2-square"></i> {% trans "Approved By" %}</h5>
+        <small class="text-muted">{% trans "Confirm and approve these quality details" %}</small>
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card border rounded-3 p-3 text-center h-100">
+                    <h6 class="fw-bold text-primary">{% trans "Quality Manager" %}</h6>
+                    <div class="d-flex flex-column align-items-center gap-2 my-2">
+                        <input type="checkbox" class="form-check-input" name="quality_manager_approved" id="qm_approved" role="switch"
+                            {% if quality.quality_manager_approved %}checked{% endif %}
+                            {% if not approval_perms.QUALITY_MANAGER %}disabled{% endif %}>
+                        <label class="form-check-label fw-semibold" for="qm_approved">
+                            {% if quality.quality_manager_approved %}
+                            <span class="text-success">{% trans "Approved" %}</span>
+                            {% else %}
+                            <span class="text-muted">{% trans "Not Approved" %}</span>
+                            {% endif %}
+                        </label>
+                    </div>
+                    {% if quality.quality_manager_approved_by %}
+                    <small class="text-muted d-block">{{ quality.quality_manager_approved_by.username }}</small>
+                    <small class="text-muted d-block">{{ quality.quality_manager_approved_at|date:"Y-m-d H:i" }}</small>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border rounded-3 p-3 text-center h-100">
+                    <h6 class="fw-bold text-success">{% trans "Project Manager" %}</h6>
+                    <div class="d-flex flex-column align-items-center gap-2 my-2">
+                        <input type="checkbox" class="form-check-input" name="project_manager_approved" id="pm_approved" role="switch"
+                            {% if quality.project_manager_approved %}checked{% endif %}
+                            {% if not approval_perms.PROJECT_MANAGER %}disabled{% endif %}>
+                        <label class="form-check-label fw-semibold" for="pm_approved">
+                            {% if quality.project_manager_approved %}
+                            <span class="text-success">{% trans "Approved" %}</span>
+                            {% else %}
+                            <span class="text-muted">{% trans "Not Approved" %}</span>
+                            {% endif %}
+                        </label>
+                    </div>
+                    {% if quality.project_manager_approved_by %}
+                    <small class="text-muted d-block">{{ quality.project_manager_approved_by.username }}</small>
+                    <small class="text-muted d-block">{{ quality.project_manager_approved_at|date:"Y-m-d H:i" }}</small>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border rounded-3 p-3 text-center h-100">
+                    <h6 class="fw-bold text-warning">{% trans "Direct Manager" %}</h6>
+                    <div class="d-flex flex-column align-items-center gap-2 my-2">
+                        <input type="checkbox" class="form-check-input" name="direct_manager_approved" id="dm_approved" role="switch"
+                            {% if quality.direct_manager_approved %}checked{% endif %}
+                            {% if not approval_perms.DIRECT_MANAGER %}disabled{% endif %}>
+                        <label class="form-check-label fw-semibold" for="dm_approved">
+                            {% if quality.direct_manager_approved %}
+                            <span class="text-success">{% trans "Approved" %}</span>
+                            {% else %}
+                            <span class="text-muted">{% trans "Not Approved" %}</span>
+                            {% endif %}
+                        </label>
+                    </div>
+                    {% if quality.direct_manager_approved_by %}
+                    <small class="text-muted d-block">{{ quality.direct_manager_approved_by.username }}</small>
+                    <small class="text-muted d-block">{{ quality.direct_manager_approved_at|date:"Y-m-d H:i" }}</small>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex gap-2 mb-4">
+    {% if can_edit or has_any_approval %}
+    <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-save"></i> {% trans "Save Quality Details" %}</button>
+    {% endif %}
+    <a href="{% url 'ncr:detail' ncr.pk %}" class="btn btn-outline-secondary btn-lg"><i class="bi bi-x-lg"></i> {% trans "Cancel" %}</a>
+</div>
+</form>
+{% endblock %}

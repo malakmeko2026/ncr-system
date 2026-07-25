@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{{ title }} - {% trans "NCR" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <a href="{% url 'ncr:list' %}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i> {% trans "Back" %}
+        </a>
+        <h4 class="fw-bold d-inline ms-2"><i class="bi bi-file-earmark-plus"></i> {{ title }}</h4>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">{{ form.ncr_number.label }}</label>
+                                {{ form.ncr_number }}
+                                {% if form.ncr_number.errors %}<div class="text-danger small mt-1">{{ form.ncr_number.errors.0 }}</div>{% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">{{ form.old_number.label }}</label>
+                                {{ form.old_number }}
+                                {% if form.old_number.errors %}<div class="text-danger small mt-1">{{ form.old_number.errors.0 }}</div>{% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">{{ form.project_name.label }}</label>
+                        {{ form.project_name }}
+                        {% if form.project_name.errors %}<div class="text-danger small mt-1">{{ form.project_name.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">{{ form.description.label }}</label>
+                        {{ form.description }}
+                        {% if form.description.errors %}<div class="text-danger small mt-1">{{ form.description.errors.0 }}</div>{% endif %}
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">{{ form.engineer.label }}</label>
+                                {{ form.engineer }}
+                                {% if form.engineer.errors %}<div class="text-danger small mt-1">{{ form.engineer.errors.0 }}</div>{% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">{{ form.discovery_date.label }}</label>
+                                {{ form.discovery_date }}
+                                {% if form.discovery_date.errors %}<div class="text-danger small mt-1">{{ form.discovery_date.errors.0 }}</div>{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary px-4">
+                    <i class="bi bi-check-lg"></i> 
+                    {% if ncr %}{% trans "Update" %}{% else %}{% trans "Create" %}{% endif %}
+                </button>
+            </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+console.log('[DEDUP] JS loaded');
+let checkTimeout;
+const excludePk = '{{ ncr.pk|default:"" }}';
+let lastResult = null;
+
+function doCheck() {
+    var ncrNum = document.querySelector('[name="ncr_number"]').value.trim();
+    var oldNum = document.querySelector('[name="old_number"]').value.trim();
+    var proj = document.querySelector('[name="project_name"]').value.trim();
+    console.log('[DEDUP] doCheck values:', {ncrNum, oldNum, proj});
+    if (!ncrNum && !oldNum && !proj) return;
+
+    var url = '{% url "ncr:check_duplicate" %}?ncr_number=' + encodeURIComponent(ncrNum) + '&old_number=' + encodeURIComponent(oldNum) + '&project_name=' + encodeURIComponent(proj) + '&exclude=' + excludePk;
+    console.log('[DEDUP] fetching:', url);
+    fetch(url)
+        .then(r => r.json())
+        .then(data => {
+            console.log('[DEDUP] response:', data);
+            lastResult = data;
+            var existing = document.getElementById('duplicate-warning');
+            if (existing) existing.remove();
+
+            if (data.exists) {
+                var div = document.createElement('div');
+                div.id = 'duplicate-warning';
+                div.className = 'alert alert-warning mt-3 py-2 small';
+                var html = '<i class="bi bi-exclamation-triangle"></i> <strong>' + (data.matches.length > 1 ? '{% trans "Found similar records" %}' : '{% trans "Found existing record" %}') + ':</strong><ul class="mb-0 mt-1">';
+                data.matches.forEach(function(m) {
+                    html += '<li><a href="/ncr/' + m.pk + '/" target="_blank" class="alert-link">' + m.ncr + '</a>';
+                    if (m.old_number) html += ' — ' + m.old_number;
+                    if (m.project) html += ' — ' + m.project;
+                    html += '</li>';
+                });
+                html += '</ul>';
+                div.innerHTML = html;
+                var cardBody = document.querySelector('.card-body');
+                if (cardBody) {
+                    cardBody.appendChild(div);
+                    console.log('[DEDUP] warning added');
+                } else {
+                    console.log('[DEDUP] card-body not found!');
+                }
+            }
+        })
+        .catch(function(err) {
+            console.log('[DEDUP] fetch error:', err);
+        });
+}
+
+function checkDuplicate() {
+    clearTimeout(checkTimeout);
+    checkTimeout = setTimeout(doCheck, 300);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('[DEDUP] DOM ready');
+    ['ncr_number', 'old_number', 'project_name'].forEach(function(name) {
+        var el = document.querySelector('[name="' + name + '"]');
+        if (el) {
+            console.log('[DEDUP] adding listener for:', name);
+            el.addEventListener('input', checkDuplicate);
+            el.addEventListener('blur', doCheck);
+        } else {
+            console.log('[DEDUP] element not found:', name);
+        }
+    });
+    var form = document.querySelector('form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            console.log('[DEDUP] form submit, lastResult:', lastResult);
+            if (lastResult && lastResult.exists) {
+                if (!confirm('{% trans "This contract number or project already exists. Continue anyway?" %}')) {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

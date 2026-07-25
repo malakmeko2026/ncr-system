@@ -1,0 +1,16 @@
+{
+    "appId": "com.ncr.management",
+    "appName": "NCR",
+    "webDir": "static",
+    "server": {
+        "url": "http://localhost:8000",
+        "cleartext": true,
+        "androidScheme": "http"
+    },
+    "plugins": {
+        "SplashScreen": {
+            "launchShowDuration": 2000,
+            "backgroundColor": "#0d6efd"
+        }
+    }
+}

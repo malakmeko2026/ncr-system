@@ -1,0 +1,6 @@
+{% load i18n %}
+{% if logs %}
+{% for line in logs %}{{ line }}{% endfor %}
+{% else %}
+<div class="text-center text-muted py-3">{% trans "No log entries found" %}</div>
+{% endif %}

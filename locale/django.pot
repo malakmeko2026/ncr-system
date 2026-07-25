@@ -1,0 +1,2315 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: NCR 1.0\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+msgid "Action"
+msgstr "الإجراء"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Activate"
+msgstr "تفعيل"
+
+msgid "Active"
+msgstr "نشط"
+
+msgid "Active NCRs"
+msgstr "NCR النشطة"
+
+msgid "Active Users"
+msgstr "المستخدمون النشطون"
+
+msgid "Activity Log"
+msgstr "سجل النشاطات"
+
+msgid "Actual"
+msgstr "فعلي"
+
+msgid "Actual Days"
+msgstr "الأيام الفعلية"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "Add Engineer"
+msgstr "إضافة مهندس"
+
+msgid "Add Setting"
+msgstr "إضافة إعداد"
+
+msgid "Add Priority"
+msgstr "إضافة أولوية"
+
+msgid "Add Stage"
+msgstr "إضافة مرحلة"
+
+msgid "Add User"
+msgstr "إضافة مستخدم"
+
+msgid "Add, edit, or delete workflow stages"
+msgstr "إضافة أو تعديل أو حذف مراحل سير العمل"
+
+msgid "Admin"
+msgstr "مدير"
+
+msgid "Administration"
+msgstr "الإدارة"
+
+msgid "Administration Panel"
+msgstr "لوحة تحكم الإدارة"
+
+msgid "Administrator"
+msgstr "مدير النظام"
+
+msgid "Administrator Access"
+msgstr "صلاحية مدير"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "All Priority"
+msgstr "جميع الأولويات"
+
+msgid "All Status"
+msgstr "جميع الحالات"
+
+msgid "All data deleted successfully (%(count)d NCRs removed)"
+msgstr "تم حذف جميع البيانات بنجاح (%(count)d NCRs تمت إزالتها)"
+
+msgid "All records"
+msgstr "جميع السجلات"
+
+msgid "Arabic Name"
+msgstr "الاسم بالعربية"
+
+msgid "Are you sure you want to delete engineer"
+msgstr "هل أنت متأكد من حذف المهندس"
+
+msgid "Are you sure you want to delete user"
+msgstr "هل أنت متأكد من حذف المستخدم"
+
+msgid "Are you sure?"
+msgstr "هل أنت متأكد؟"
+
+msgid "Are you sure? This cannot be undone. Type DELETE to confirm."
+msgstr "هل أنت متأكد؟ لا يمكن التراجع. اكتب DELETE للتأكيد."
+
+msgid "Assigned To"
+msgstr "مسند إلى"
+
+msgid "Available Backups"
+msgstr "النسخ الاحتياطية المتاحة"
+
+msgid "Avg Delay"
+msgstr "متوسط التأخير"
+
+msgid "Avg Efficiency"
+msgstr "متوسط الكفاءة"
+
+msgid "Awaiting action"
+msgstr "بانتظار الإجراء"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Back to Admin"
+msgstr "العودة للإدارة"
+
+msgid "Backup"
+msgstr "نسخ احتياطي"
+
+msgid "Backup & Restore"
+msgstr "النسخ الاحتياطي والاستعادة"
+
+msgid "Backup Now"
+msgstr "نسخ احتياطي الآن"
+
+msgid "Backup created: %(name)s"
+msgstr "تم إنشاء النسخة الاحتياطية: %(name)s"
+
+msgid "Backup file not found"
+msgstr "ملف النسخة الاحتياطية غير موجود"
+
+msgid "By Priority"
+msgstr "حسب الأولوية"
+
+msgid "By Status"
+msgstr "حسب الحالة"
+
+msgid "Can add NCR"
+msgstr "إضافة NCR"
+
+msgid "Can add workflow stage"
+msgstr "يمكن إضافة مرحلة سير العمل"
+
+msgid "Can change NCR"
+msgstr "تعديل NCR"
+
+msgid "Can change workflow stage"
+msgstr "يمكن تعديل مرحلة سير العمل"
+
+msgid "Can delete NCR"
+msgstr "حذف NCR"
+
+msgid "Can delete workflow stage"
+msgstr "يمكن حذف مرحلة سير العمل"
+
+msgid "Can view NCR"
+msgstr "عرض NCR"
+
+msgid "Can view workflow stage"
+msgstr "يمكن عرض مرحلة سير العمل"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Change Password"
+msgstr "تغيير كلمة المرور"
+
+msgid "Clear"
+msgstr "مسح"
+
+msgid "Click the shield icon to edit permissions for each user."
+msgstr "انقر على أيقونة الدرع لتعديل صلاحيات كل مستخدم."
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Closed"
+msgstr "مغلق"
+
+msgid "Closed Date"
+msgstr "تاريخ الانتهاء"
+
+msgid "Comment"
+msgstr "تعليق"
+
+msgid "Comments"
+msgstr "التعليقات"
+
+msgid "Complete"
+msgstr "إكمال"
+
+msgid "Complete Stage"
+msgstr "إكمال المرحلة"
+
+msgid "Complete Stage: %s"
+msgstr "إكمال المرحلة: %s"
+
+msgid "Completed"
+msgstr "مكتمل"
+
+msgid "Configure application settings"
+msgstr "تكوين إعدادات التطبيق"
+
+msgid "Confirm"
+msgstr "تأكيد"
+
+msgid "Confirm Delete"
+msgstr "تأكيد الحذف"
+
+msgid "Confirm Password"
+msgstr "تأكيد كلمة المرور"
+
+msgid "Contract #"
+msgstr "رقم العقد"
+
+msgid "Create"
+msgstr "إنشاء"
+
+msgid "Create Backup"
+msgstr "إنشاء نسخة احتياطية"
+
+msgid "Create NCR"
+msgstr "إنشاء NCR"
+
+msgid "Create User"
+msgstr "إنشاء مستخدم"
+
+msgid "Create or restore database backups"
+msgstr "إنشاء أو استعادة النسخ الاحتياطية لقاعدة البيانات"
+
+msgid "Created"
+msgstr "تم الإنشاء"
+
+msgid "Critical"
+msgstr "حرج"
+
+msgid "Current"
+msgstr "الحالي"
+
+msgid "Current Stage"
+msgstr "المرحلة الحالية"
+
+msgid "Currently being worked"
+msgstr "جاري العمل عليها حاليًا"
+
+msgid "Custom Range"
+msgstr "نطاق مخصص"
+
+msgid "Danger Zone"
+msgstr "منطقة الخطر"
+
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+msgid "Database"
+msgstr "قاعدة البيانات"
+
+msgid "Database restored from: %(name)s"
+msgstr "تمت استعادة قاعدة البيانات من: %(name)s"
+
+msgid "Day"
+msgstr "يوم"
+
+msgid "Deactivate"
+msgstr "تعطيل"
+
+msgid "Delay / Saved"
+msgstr "تأخير / توفير"
+
+msgid "Delay Alert"
+msgstr "تنبيه التأخير"
+
+msgid "Delay Days"
+msgstr "أيام التأخير"
+
+msgid "Delay Report"
+msgstr "تقرير التأخير"
+
+msgid "Delay by Stage (Days)"
+msgstr "التأخير حسب المرحلة (أيام)"
+
+msgid "Delay: %(days)d days"
+msgstr "التأخير: %(days)d يوم"
+
+msgid "Delayed"
+msgstr "متأخر"
+
+msgid "Delayed Stages"
+msgstr "المراحل المتأخرة"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Delete All Data"
+msgstr "حذف جميع البيانات"
+
+msgid "Delete Engineer"
+msgstr "حذف مهندس"
+
+msgid "Delete NCR"
+msgstr "حذف NCR"
+
+msgid ""
+"Delete all NCRs, stages, audit logs, and settings from the database. Users "
+"and workflow stage definitions will be preserved."
+msgstr ""
+"حذف جميع NCRs والمراحل وسجلات التدقيق والإعدادات من قاعدة البيانات. سيتم "
+"الاحتفاظ بالمستخدمين وتعريفات مراحل سير العمل."
+
+msgid "Delete stage"
+msgstr "حذف المرحلة"
+
+msgid "Delete user"
+msgstr "حذف المستخدم"
+
+msgid "Department"
+msgstr "القسم"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "Details"
+msgstr "التفاصيل"
+
+msgid "Discovery Date"
+msgstr "تاريخ الاكتشاف"
+
+msgid "Discovery Reports"
+msgstr "تقارير الاكتشاف"
+
+msgid "Done"
+msgstr "تم"
+
+msgid "Download"
+msgstr "تحميل"
+
+msgid "Early Completion"
+msgstr "إكمال مبكر"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Edit Engineer"
+msgstr "تعديل مهندس"
+
+msgid "Edit NCR"
+msgstr "تعديل NCR"
+
+msgid "Edit User"
+msgstr "تعديل مستخدم"
+
+msgid "Eff"
+msgstr "كفاءة"
+
+msgid "Efficiency"
+msgstr "الكفاءة"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "End Date"
+msgstr "تاريخ النهاية"
+
+msgid "Engineer"
+msgstr "المهندس"
+
+msgid "Engineer \"%(name)s\" created successfully"
+msgstr "تم إنشاء المهندس \"%(name)s\" بنجاح"
+
+msgid "Engineer \"%(name)s\" deleted successfully"
+msgstr "تم حذف المهندس \"%(name)s\" بنجاح"
+
+msgid "Engineer \"%(name)s\" updated successfully"
+msgstr "تم تحديث المهندس \"%(name)s\" بنجاح"
+
+msgid "Engineers"
+msgstr "المهندسين"
+
+msgid "English Name"
+msgstr "الاسم بالإنجليزية"
+
+msgid "Error"
+msgstr "خطأ"
+
+msgid "Estimated"
+msgstr "تقديري"
+
+msgid "Excel File"
+msgstr "ملف Excel"
+
+msgid "Excellent"
+msgstr "ممتاز"
+
+msgid ""
+"Expected columns: NCR #, Contract #, Project / Customer, Stage, Priority, "
+"Status, Engineer, Discovery Date, Created, Closed Date — as exported from "
+"the system"
+msgstr ""
+"الأعمدة المتوقعة: NCR #, رقم العقد, المشروع/العميل, المرحلة, الأولوية, "
+"الحالة, المهندس, تاريخ الاكتشاف, الإنشاء, تاريخ الانتهاء — حسب تصدير النظام"
+
+msgid "Export Excel"
+msgstr "تصدير Excel"
+
+msgid "Export PDF"
+msgstr "تصدير PDF"
+
+msgid "Factory"
+msgstr "المصنع"
+
+msgid "Filter"
+msgstr "تصفية"
+
+msgid "First Name"
+msgstr "الاسم الأول"
+
+msgid "Force Complete"
+msgstr "إكمال قسري"
+
+msgid "Force complete this stage now?"
+msgstr "إكمال هذه المرحلة قسريًا الآن؟"
+
+msgid "Found existing record"
+msgstr "تم العثور على سجل موجود"
+
+msgid "Found similar records"
+msgstr "تم العثور على سجلات مشابهة"
+
+msgid "From"
+msgstr "من"
+
+msgid "Full Name"
+msgstr "الاسم الكامل"
+
+msgid "Generate PDF Report"
+msgstr "إنشاء تقرير PDF"
+
+msgid "Generated on"
+msgstr "تم إنشاؤه في"
+
+msgid "Good"
+msgstr "جيد"
+
+msgid "Grant"
+msgstr "منح"
+
+msgid "High"
+msgstr "عالية"
+
+msgid "Home"
+msgstr "الرئيسية"
+
+msgid "I confirm that this stage is complete and all data is accurate"
+msgstr "أؤكد أن هذه المرحلة مكتملة وجميع البيانات دقيقة"
+
+msgid "Import"
+msgstr "استيراد"
+
+msgid "Import Excel"
+msgstr "استيراد Excel"
+
+msgid "Imported %d NCR(s)"
+msgstr "تم استيراد %d NCR"
+
+msgid "In Progress"
+msgstr "قيد التنفيذ"
+
+msgid "Inactive"
+msgstr "غير نشط"
+
+msgid "Info"
+msgstr "معلومات"
+
+msgid "Installation"
+msgstr "التركيب"
+
+msgid "Installation End"
+msgstr "تاريخ الانتهاء"
+
+msgid "Interactive Reports"
+msgstr "التقارير التفاعلية"
+
+msgid "Invalid username or password."
+msgstr "اسم المستخدم أو كلمة المرور غير صحيحة."
+
+msgid "Irreversible actions"
+msgstr "إجراءات لا يمكن التراجع عنها"
+
+msgid "Joined"
+msgstr "تاريخ الانضمام"
+
+msgid "Key"
+msgstr "المفتاح"
+
+msgid "Last Login"
+msgstr "آخر تسجيل دخول"
+
+msgid "Last Name"
+msgstr "اسم العائلة"
+
+msgid "Leave blank to keep"
+msgstr "اتركه فارغًا للاحتفاظ به"
+
+msgid "Login"
+msgstr "تسجيل الدخول"
+
+msgid "Logout"
+msgstr "تسجيل الخروج"
+
+msgid "Low"
+msgstr "منخفضة"
+
+msgid "Main Reports"
+msgstr "التقارير الرئيسية"
+
+msgid "Maintenance"
+msgstr "الصيانة"
+
+msgid "System Under Maintenance"
+msgstr "النظام قيد الصيانة"
+
+msgid ""
+"We are currently performing scheduled maintenance. The system will be back "
+"shortly."
+msgstr "نحن نجري حالياً صيانة مجدولة. سيعود النظام قريباً."
+
+msgid "Manage Stages"
+msgstr "إدارة المراحل"
+
+msgid "Manage engineer names"
+msgstr "إدارة أسماء المهندسين"
+
+msgid "Manage user accounts and access"
+msgstr "إدارة حسابات المستخدمين والوصول"
+
+msgid "Manager"
+msgstr "مدير"
+
+msgid "Medium"
+msgstr "متوسطة"
+
+msgid "Modify stage names, Arabic names, and planned duration days"
+msgstr "تعديل أسماء المراحل والأيام المخططة"
+
+msgid "Monthly Trend"
+msgstr "الاتجاه الشهري"
+
+msgid "Monthly Trend (by Discovery)"
+msgstr "الاتجاه الشهري (حسب تاريخ الاكتشاف)"
+
+msgid "NCR"
+msgstr "NCR"
+
+msgid "NCR \"%(ncr)s\" deleted successfully"
+msgstr "تم حذف NCR \"%(ncr)s\" بنجاح"
+
+msgid "NCR \"%(ncr)s\" updated successfully"
+msgstr "تم تحديث NCR \"%(ncr)s\" بنجاح"
+
+msgid "NCR #"
+msgstr "رقم NCR"
+
+msgid "NCR # / Project"
+msgstr "رقم NCR / المشروع"
+
+msgid "NCR %(ncr_number)s created"
+msgstr "تم إنشاء NCR %(ncr_number)s"
+
+msgid "NCR %(ncr_number)s updated"
+msgstr "تم تحديث NCR %(ncr_number)s"
+
+msgid "NCR %(ncr_number)s updated from admin panel"
+msgstr "تم تحديث NCR %(ncr_number)s من لوحة الإدارة"
+
+msgid "NCR - Confidential"
+msgstr "NCR - سري"
+
+msgid "NCR Delay from Discovery"
+msgstr "تأخير NCR من تاريخ الاكتشاف"
+
+msgid "NCR Delayed Alert - %(number)s"
+msgstr "تنبيه تأخير NCR - %(number)s"
+
+msgid "NCR Info"
+msgstr "معلومات NCR"
+
+msgid "NCR Information"
+msgstr "معلومات NCR"
+
+msgid "NCR List"
+msgstr "قائمة NCR"
+
+msgid "NCR Management"
+msgstr "NCR"
+
+msgid "NCR Management Report"
+msgstr "تقرير NCR"
+
+msgid "NCR Management System"
+msgstr "NCR"
+
+msgid "NCR Management System - Confidential"
+msgstr "NCR - سري"
+
+msgid "NCR Report"
+msgstr "تقرير NCR"
+
+msgid "NCR System"
+msgstr "نظام NCR"
+
+msgid "NCR updated"
+msgstr "تم تحديث NCR"
+
+msgid "NCR: %(number)s"
+msgstr "NCR: %(number)s"
+
+msgid "NCRs"
+msgstr "NCR"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "New NCR"
+msgstr "NCR جديد"
+
+msgid "New Password"
+msgstr "كلمة المرور الجديدة"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "No"
+msgstr "لا"
+
+msgid "No NCRs found"
+msgstr "لم يتم العثور على NCR"
+
+msgid "No NCRs with discovery date found"
+msgstr "لا توجد NCRs مع تاريخ اكتشاف"
+
+msgid "No NCRs yet"
+msgstr "لا توجد NCRs بعد"
+
+msgid "No activity yet"
+msgstr "لا توجد نشاطات بعد"
+
+msgid "No backups yet."
+msgstr "لا توجد نسخ احتياطية بعد."
+
+msgid "No completed stages yet"
+msgstr "لا توجد مراحل مكتملة بعد"
+
+msgid "No engineers yet"
+msgstr "لا يوجد مهندسون بعد"
+
+msgid "No permissions available"
+msgstr "لا توجد صلاحيات متاحة"
+
+msgid "No public settings configured. Add one using the button above."
+msgstr "لا توجد إعدادات عامة. أضف واحدة باستخدام الزر أعلاه."
+
+msgid "No recent activity"
+msgstr "لا يوجد نشاط حديث"
+
+msgid "No stages found for this NCR"
+msgstr "لا توجد مراحل لـ NCR هذه"
+
+msgid "Old #"
+msgstr "رقم العقد"
+
+msgid "Open"
+msgstr "مفتوح"
+
+msgid "Open / In Progress / Closed"
+msgstr "مفتوح / قيد التنفيذ / مغلق"
+
+msgid "Open / In Progress"
+msgstr "مفتوح / قيد التنفيذ"
+
+msgid "Open + In Progress"
+msgstr "مفتوح + قيد التنفيذ"
+
+msgid "Open NCR"
+msgstr "NCR مفتوح"
+
+msgid "Overall Efficiency"
+msgstr "الكفاءة الإجمالية"
+
+msgid "PDF generation not available (xhtml2pdf)"
+msgstr "توليد PDF غير متاح (xhtml2pdf)"
+
+msgid "Painting"
+msgstr "الصبغ"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Password changed successfully."
+msgstr "تم تغيير كلمة المرور بنجاح"
+
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+msgid "Performance"
+msgstr "الأداء"
+
+msgid "Permission"
+msgstr "الصلاحية"
+
+msgid "Permissions"
+msgstr "الصلاحيات"
+
+msgid "Permissions updated for \"%(name)s\""
+msgstr "تم تحديث الصلاحيات لـ \"%(name)s\""
+
+msgid "Phone"
+msgstr "الهاتف"
+
+msgid "Planned"
+msgstr "مخطط"
+
+msgid "Planned Days"
+msgstr "الأيام المخططة"
+
+msgid "Prev"
+msgstr "السابق"
+
+msgid "Previous Stage"
+msgstr "المرحلة السابقة"
+
+msgid "Priority"
+msgstr "الأولوية"
+
+msgid "Priority Code"
+msgstr "كود الأولوية"
+
+msgid "Priority Distribution"
+msgstr "توزيع الأولويات"
+
+msgid "Priorities"
+msgstr "الأولويات"
+
+msgid "Priority Levels"
+msgstr "مستويات الأولوية"
+
+msgid "Min Delay Days"
+msgstr "الحد الأدنى لأيام التأخير"
+
+msgid "Configure the minimum delay days for each priority level"
+msgstr "تكوين الحد الأدنى لأيام التأخير لكل مستوى أولوية"
+
+msgid ""
+"Priority is auto-assigned based on the highest delay days. The system checks"
+" thresholds from highest to lowest and assigns the matching priority. 'Low' "
+"is only assigned when all stages are completed."
+msgstr ""
+"يتم تعيين الأولوية تلقائياً بناءً على أعلى أيام التأخير. يتحقق النظام من "
+"الحدود من الأعلى إلى الأسفل ويخصص الأولوية المناسبة. يتم تعيين 'منخفضة' فقط "
+"عند اكتمال جميع المراحل."
+
+msgid "Processing..."
+msgstr "جاري المعالجة..."
+
+msgid "Profile"
+msgstr "الملف الشخصي"
+
+msgid "Project"
+msgstr "المشروع"
+
+msgid "Project / Customer"
+msgstr "المشروع / العميل"
+
+msgid "Project: %(project)s"
+msgstr "المشروع: %(project)s"
+
+msgid "Quality"
+msgstr "الجودة"
+
+msgid "Quick Actions"
+msgstr "إجراءات سريعة"
+
+msgid "Recent Activity"
+msgstr "النشاط الأخير"
+
+msgid "Recent NCRs"
+msgstr "آخر NCRs"
+
+msgid "Remarks"
+msgstr "ملاحظات"
+
+msgid "Reports"
+msgstr "التقارير"
+
+msgid "Resolved"
+msgstr "تم الحل"
+
+msgid "Responsible Engineer"
+msgstr "المهندس المسؤول"
+
+msgid "Restore"
+msgstr "استعادة"
+
+msgid "Restore this backup? Current data will be replaced."
+msgstr "استعادة هذه النسخة الاحتياطية؟ سيتم استبدال البيانات الحالية."
+
+msgid "Revert this stage to pending? This will reset all performance data."
+msgstr ""
+"إعادة هذه المرحلة إلى قيد الانتظار؟ سيؤدي ذلك إلى إعادة تعيين جميع بيانات "
+"الأداء."
+
+msgid "Revert to Pending"
+msgstr "إعادة لقيد الانتظار"
+
+msgid "Role"
+msgstr "الدور"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Save Changes"
+msgstr "حفظ التغييرات"
+
+msgid "Save Permissions"
+msgstr "حفظ الصلاحيات"
+
+msgid "Save Settings"
+msgstr "حفظ الإعدادات"
+
+msgid "Saved Days"
+msgstr "الأيام الموفرة"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Search..."
+msgstr "بحث..."
+
+msgid "Setting \"%(key)s\" created"
+msgstr "تم إنشاء الإعداد \"%(key)s\""
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Showing %(start)s-%(end)s of %(total)s"
+msgstr "عرض %(start)s-%(end)s من %(total)s"
+
+msgid "Sign In"
+msgstr "تسجيل الدخول"
+
+msgid "Sign in to your account"
+msgstr "تسجيل الدخول إلى حسابك"
+
+msgid "Staff"
+msgstr "موظف"
+
+msgid "Stage"
+msgstr "المرحلة"
+
+msgid "Stage \"%(name)s\" created successfully"
+msgstr "تم إنشاء المرحلة \"%(name)s\" بنجاح"
+
+msgid "Stage \"%(name)s\" deleted successfully"
+msgstr "تم حذف المرحلة \"%(name)s\" بنجاح"
+
+msgid "Stage \"%(name)s\" updated successfully"
+msgstr "تم تحديث المرحلة \"%(name)s\" بنجاح"
+
+msgid "Stage \"%(stage)s\" completed"
+msgstr "تم إكمال المرحلة \"%(stage)s\""
+
+msgid "Stage \"%(stage)s\" reverted to pending"
+msgstr "تم إعادة المرحلة \"%(stage)s\" إلى قيد الانتظار"
+
+msgid "Stage %(stage)s completed"
+msgstr "تم إكمال المرحلة %(stage)s"
+
+msgid "Stage %(stage)s completed early/saved %(days)d day(s)"
+msgstr "تم إكمال المرحلة %(stage)s مبكرًا/توفير %(days)d يوم"
+
+msgid "Stage %(stage)s delayed by %(days)d day(s)"
+msgstr "تأخرت المرحلة %(stage)s بمقدار %(days)d يوم"
+
+msgid "Stage %(stage)s force-completed from admin panel"
+msgstr "تم إكمال المرحلة %(stage)s قسريًا من لوحة الإدارة"
+
+msgid "Stage %(stage)s reverted to pending from admin panel"
+msgstr "تم إعادة المرحلة %(stage)s إلى قيد الانتظار من لوحة الإدارة"
+
+msgid "Stage %(stage)s updated from admin panel"
+msgstr "تم تحديث المرحلة %(stage)s من لوحة الإدارة"
+
+msgid "Stage Complete"
+msgstr "اكتمال المرحلة"
+
+msgid "Stage Management"
+msgstr "إدارة المراحل"
+
+msgid "Stage Performance"
+msgstr "أداء المراحل"
+
+msgid "Stage Performance Summary"
+msgstr "ملخص أداء المراحل"
+
+msgid "Stage updated successfully"
+msgstr "تم تحديث المرحلة بنجاح"
+
+msgid "Stage: %(name)s"
+msgstr "المرحلة: %(name)s"
+
+msgid "Stages"
+msgstr "المراحل"
+
+msgid "Stages for"
+msgstr "مراحل"
+
+msgid "Start"
+msgstr "بداية"
+
+msgid "Start Date"
+msgstr "تاريخ البداية"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Status Change"
+msgstr "تغيير الحالة"
+
+msgid "Success"
+msgstr "تم بنجاح"
+
+msgid "System Info"
+msgstr "معلومات النظام"
+
+msgid "System Setting"
+msgstr "إعداد النظام"
+
+msgid "System Settings"
+msgstr "إعدادات النظام"
+
+msgid "System settings updated successfully"
+msgstr "تم تحديث إعدادات النظام بنجاح"
+
+msgid "Technical Office"
+msgstr "المكتب الفني"
+
+msgid "This Month"
+msgstr "هذا الشهر"
+
+msgid "This Week"
+msgstr "هذا الأسبوع"
+
+msgid "This Year"
+msgstr "هذه السنة"
+
+msgid ""
+"This action cannot be undone. Make sure all required data is entered "
+"correctly."
+msgstr ""
+"هذا الإجراء لا يمكن التراجع عنه. تأكد من إدخال جميع البيانات المطلوبة بشكل "
+"صحيح."
+
+msgid "This contract number or project already exists. Continue anyway?"
+msgstr "رقم العقد أو اسم المشروع موجود مسبقاً. هل تريد المتابعة؟"
+
+msgid "This will also remove all NCR stage records for this stage."
+msgstr "سيؤدي هذا أيضًا إلى إزالة جميع سجلات مراحل NCR لهذه المرحلة."
+
+msgid "This will permanently delete all stage records and audit logs."
+msgstr "سيؤدي هذا إلى حذف جميع سجلات المراحل وسجلات التدقيق بشكل دائم."
+
+msgid "This will unassign this engineer from all NCRs."
+msgstr "سيتم إلغاء تعيين هذا المهندس من جميع NCRs."
+
+msgid "Timeline"
+msgstr "الخط الزمني"
+
+msgid "To"
+msgstr "إلى"
+
+msgid "Today"
+msgstr "اليوم"
+
+msgid "Top Engineers"
+msgstr "أفضل المهندسين"
+
+msgid "Total"
+msgstr "الإجمالي"
+
+msgid "Total Backups"
+msgstr "إجمالي النسخ الاحتياطية"
+
+msgid "Total NCR"
+msgstr "إجمالي NCR"
+
+msgid "Total NCRs"
+msgstr "إجمالي NCRs"
+
+msgid "Total actual days from discovery date vs total planned days"
+msgstr "إجمالي الأيام الفعلية من تاريخ الاكتشاف مقارنة بالأيام المخططة"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Type DELETE to confirm"
+msgstr "اكتب DELETE للتأكيد"
+
+msgid "Update"
+msgstr "تحديث"
+
+msgid "Update NCR"
+msgstr "تحديث NCR"
+
+msgid "Update Password"
+msgstr "تحديث كلمة المرور"
+
+msgid "Used"
+msgstr "مستخدم"
+
+msgid "User"
+msgstr "المستخدم"
+
+msgid "User \"%(name)s\" %(status)s"
+msgstr "المستخدم \"%(name)s\" %(status)s"
+
+msgid "User \"%(name)s\" created successfully"
+msgstr "تم إنشاء المستخدم \"%(name)s\" بنجاح"
+
+msgid "User \"%(name)s\" deleted successfully"
+msgstr "تم حذف المستخدم \"%(name)s\" بنجاح"
+
+msgid "User \"%(name)s\" updated successfully"
+msgstr "تم تحديث المستخدم \"%(name)s\" بنجاح"
+
+msgid "User Permissions"
+msgstr "صلاحيات المستخدم"
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Users"
+msgstr "المستخدمين"
+
+msgid "Value"
+msgstr "القيمة"
+
+msgid "View"
+msgstr "عرض"
+
+msgid "View All"
+msgstr "عرض الكل"
+
+msgid "View NCR"
+msgstr "عرض NCR"
+
+msgid "View and manage custom permissions per user"
+msgstr "عرض وإدارة الصلاحيات المخصصة لكل مستخدم"
+
+msgid "View, edit, or delete NCR records (last 100)"
+msgstr "عرض أو تعديل أو حذف سجلات NCR (آخر 100)"
+
+msgid "Visible in settings UI"
+msgstr "ظاهر في واجهة الإعدادات"
+
+msgid "Warehouse"
+msgstr "المخزن"
+
+msgid "Warning"
+msgstr "تحذير"
+
+msgid "Workflow Stages"
+msgstr "مراحل سير العمل"
+
+msgid "Yes"
+msgstr "نعم"
+
+msgid "activated"
+msgstr "تم تفعيله"
+
+msgid "active"
+msgstr "نشط"
+
+msgid "ago"
+msgstr "منذ"
+
+msgid "d"
+msgstr "ي"
+
+msgid "day"
+msgstr "يوم"
+
+msgid "days"
+msgstr "أيام"
+
+msgid "deactivated"
+msgstr "تم تعطيله"
+
+msgid "not found"
+msgstr "غير موجود"
+
+msgid "Imported %(count)s NCRs"
+msgstr "تم استيراد %(count)s NCR"
+
+msgid "PDF generation is not available (xhtml2pdf)"
+msgstr "إنشاء PDF غير متاح (xhtml2pdf)"
+
+msgid "Type DELETE to confirm (in capital letters)"
+msgstr "اكتب DELETE للتأكيد (بالأحرف الكبيرة)"
+
+msgid "%(field)s: %(error)s"
+msgstr "%(field)s: %(error)s"
+
+msgid "Which stage the NCR is currently at"
+msgstr "المرحلة التي يوجد بها NCR حالياً"
+
+msgid "Total delay days from discovery to completion"
+msgstr "إجمالي أيام التأخير من تاريخ الاكتشاف إلى الإغلاق"
+
+msgid "Total saved days from discovery to completion"
+msgstr "إجمالي الأيام الموفرة من تاريخ الاكتشاف إلى الإغلاق"
+
+msgid "Arabic name"
+msgstr "الاسم بالعربية"
+
+msgid "Planned duration in days"
+msgstr "المدة المخطط لها بالأيام"
+
+msgid "Python"
+msgstr "بايثون"
+
+msgid "Django"
+msgstr "جانغو"
+
+msgid "SQLite"
+msgstr "سكولايت"
+
+msgid "e.g. URGENT"
+msgstr "مثال: URGENT"
+
+msgid "Priority levels updated successfully"
+msgstr "تم تحديث مستويات الأولوية بنجاح"
+
+msgid "Color"
+msgstr "اللون"
+
+msgid "Database file not found"
+msgstr "ملف قاعدة البيانات غير موجود"
+
+msgid "Excel file has no sheets"
+msgstr "ملف Excel لا يحتوي على أوراق"
+
+msgid "Failed to update user: %(error)s"
+msgstr "فشل تحديث المستخدم: %(error)s"
+
+msgid "Invalid Excel file: %(error)s"
+msgstr "ملف Excel غير صالح: %(error)s"
+
+msgid "Invalid backup filename"
+msgstr "اسم ملف النسخة الاحتياطية غير صالح"
+
+msgid "Invalid date format"
+msgstr "صيغة التاريخ غير صالحة"
+
+msgid "Invalid end date format"
+msgstr "صيغة تاريخ الانتهاء غير صالحة"
+
+msgid "Invalid or missing backup file"
+msgstr "ملف النسخة الاحتياطية غير صالح أو مفقود"
+
+msgid "Invalid planned days value"
+msgstr "قيمة الأيام المخططة غير صالحة"
+
+msgid "Invalid start date format"
+msgstr "صيغة تاريخ البداية غير صالحة"
+
+msgid "NCR number and project name are required"
+msgstr "رقم NCR واسم المشروع مطلوبان"
+
+msgid "Only superusers can delete all data"
+msgstr "فقط المشرفون العامون يمكنهم حذف جميع البيانات"
+
+msgid "Order"
+msgstr "الترتيب"
+
+msgid "Password must be at least 6 characters"
+msgstr "كلمة المرور يجب أن تكون 6 أحرف على الأقل"
+
+msgid "Please upload an Excel file (.xlsx or .xls)"
+msgstr "يرجى رفع ملف Excel (.xlsx أو .xls)"
+
+msgid "Priority Level"
+msgstr "مستوى أولوية"
+
+msgid "Priority level \"%(name)s\" created successfully"
+msgstr "تم إنشاء مستوى الأولوية \"%(name)s\" بنجاح"
+
+msgid "Priority level \"%(name)s\" created. %(count)s NCR(s) reassigned."
+msgstr "تم إنشاء مستوى الأولوية \"%(name)s\". تم إعادة تعيين %(count)s NCR."
+
+msgid "Priority level \"%(name)s\" deleted successfully"
+msgstr "تم حذف مستوى الأولوية \"%(name)s\" بنجاح"
+
+msgid "Priority level \"%(name)s\" deleted. %(count)s NCR(s) reassigned."
+msgstr "تم حذف مستوى الأولوية \"%(name)s\". تم إعادة تعيين %(count)s NCR."
+
+msgid "Priority levels updated. %(count)s NCR(s) reassigned."
+msgstr "تم تحديث مستويات الأولوية. تم إعادة تعيين %(count)s NCR."
+
+msgid "Restore failed: %(error)s"
+msgstr "فشلت الاستعادة: %(error)s"
+
+msgid "Stage name is required"
+msgstr "اسم المرحلة مطلوب"
+
+msgid "Username is required"
+msgstr "اسم المستخدم مطلوب"
+
+msgid "All Stages"
+msgstr "جميع المراحل"
+
+msgid "Avg Eff"
+msgstr "متوسط الكفاءة"
+
+msgid "Delete priority"
+msgstr "حذف أولوية"
+
+msgid "Existing NCRs with this priority will keep their current value."
+msgstr "سيحتفظ NCRs الحاليون بهذه الأولوية بقيمتهم الحالية."
+
+msgid "No data"
+msgstr "لا توجد بيانات"
+
+msgid "Search NCR, contract, project, engineer..."
+msgstr "بحث NCR، عقد، مشروع، مهندس..."
+
+msgid ""
+"Assign which roles can see NCRs at each stage (users see only NCRs at their "
+"role's stages)"
+msgstr ""
+"حدد الأدوار التي يمكنها رؤية NCRs في كل مرحلة (يرى المستخدمون فقط NCRs في "
+"مراحل دورهم)"
+
+msgid "No stages defined"
+msgstr "لا توجد مراحل محددة"
+
+msgid "Select All"
+msgstr "تحديد الكل"
+
+msgid "Deselect All"
+msgstr "إلغاء تحديد الكل"
+
+msgid "Stage Permissions"
+msgstr "صلاحيات المراحل"
+
+msgid "Configure view/complete/assign permissions per stage and role"
+msgstr "تكوين صلاحيات العرض/الإكمال/التعيين لكل مرحلة ودور"
+
+msgid "V"
+msgstr "ع"
+
+msgid "C"
+msgstr "ك"
+
+msgid "A"
+msgstr "ت"
+
+msgid "Save Stage Permissions"
+msgstr "حفظ صلاحيات المراحل"
+
+msgid ""
+"V = View, C = Complete, A = Assign. Staff users bypass all restrictions."
+msgstr "ع = عرض، ك = إكمال، ت = تعيين. مستخدمو Staff يتجاوزون كل القيود."
+
+msgid "Permission Groups"
+msgstr "مجموعات الصلاحيات"
+
+msgid "Create groups with bundled permissions and assign users"
+msgstr "إنشاء مجموعات مع صلاحيات مجمعة وتعيين المستخدمين"
+
+msgid "Add Group"
+msgstr "إضافة مجموعة"
+
+msgid "Group"
+msgstr "المجموعة"
+
+msgid "No groups defined"
+msgstr "لا توجد مجموعات محددة"
+
+msgid "Group Name"
+msgstr "اسم المجموعة"
+
+msgid "Delete group"
+msgstr "حذف المجموعة"
+
+msgid "Group \"%(name)s\" created"
+msgstr "تم إنشاء المجموعة \"%(name)s\""
+
+msgid "Group \"%(name)s\" already exists"
+msgstr "المجموعة \"%(name)s\" موجودة بالفعل"
+
+msgid "Group \"%(name)s\" updated"
+msgstr "تم تحديث المجموعة \"%(name)s\""
+
+msgid "Group \"%(name)s\" deleted"
+msgstr "تم حذف المجموعة \"%(name)s\""
+
+msgid "Group name is required"
+msgstr "اسم المجموعة مطلوب"
+
+msgid "Stage permissions updated successfully"
+msgstr "تم تحديث صلاحيات المراحل بنجاح"
+
+msgid "Audit Log"
+msgstr "سجل التدقيق"
+
+msgid "Back to Settings"
+msgstr "العودة إلى الإعدادات"
+
+msgid "No audit logs found"
+msgstr "لا توجد سجلات تدقيق"
+
+msgid "Configure global application behavior"
+msgstr "تكوين سلوك التطبيق العام"
+
+msgid "Setting"
+msgstr "الإعداد"
+
+msgid "No settings available"
+msgstr "لا توجد إعدادات متاحة"
+
+msgid "Can add audit log"
+msgstr "يمكن إضافة سجل التدقيق"
+
+msgid "Can change audit log"
+msgstr "يمكن تعديل سجل التدقيق"
+
+msgid "Can delete audit log"
+msgstr "يمكن حذف سجل التدقيق"
+
+msgid "Can view audit log"
+msgstr "يمكن عرض سجل التدقيق"
+
+msgid "Can add content type"
+msgstr "يمكن إضافة نوع المحتوى"
+
+msgid "Can change content type"
+msgstr "يمكن تعديل نوع المحتوى"
+
+msgid "Can delete content type"
+msgstr "يمكن حذف نوع المحتوى"
+
+msgid "Can view content type"
+msgstr "يمكن عرض نوع المحتوى"
+
+msgid "Can add Engineer"
+msgstr "يمكن إضافة مهندس"
+
+msgid "Can change Engineer"
+msgstr "يمكن تعديل مهندس"
+
+msgid "Can delete Engineer"
+msgstr "يمكن حذف مهندس"
+
+msgid "Can view Engineer"
+msgstr "يمكن عرض مهندس"
+
+msgid "Can add group"
+msgstr "يمكن إضافة مجموعة"
+
+msgid "Can change group"
+msgstr "يمكن تعديل مجموعة"
+
+msgid "Can delete group"
+msgstr "يمكن حذف مجموعة"
+
+msgid "Can view group"
+msgstr "يمكن عرض مجموعة"
+
+msgid "Can add log entry"
+msgstr "يمكن إضافة سجل النشاط"
+
+msgid "Can change log entry"
+msgstr "يمكن تعديل سجل النشاط"
+
+msgid "Can delete log entry"
+msgstr "يمكن حذف سجل النشاط"
+
+msgid "Can view log entry"
+msgstr "يمكن عرض سجل النشاط"
+
+msgid "Can add ncr"
+msgstr "يمكن إضافة طلب تصحيحي"
+
+msgid "Can change ncr"
+msgstr "يمكن تعديل طلب تصحيحي"
+
+msgid "Can delete ncr"
+msgstr "يمكن حذف طلب تصحيحي"
+
+msgid "Can view ncr"
+msgstr "يمكن عرض طلب تصحيحي"
+
+msgid "Can add ncr stage"
+msgstr "يمكن إضافة مرحلة طلب تصحيحي"
+
+msgid "Can change ncr stage"
+msgstr "يمكن تعديل مرحلة طلب تصحيحي"
+
+msgid "Can delete ncr stage"
+msgstr "يمكن حذف مرحلة طلب تصحيحي"
+
+msgid "Can view ncr stage"
+msgstr "يمكن عرض مرحلة طلب تصحيحي"
+
+msgid "Can add permission"
+msgstr "يمكن إضافة صلاحية"
+
+msgid "Can change permission"
+msgstr "يمكن تعديل صلاحية"
+
+msgid "Can delete permission"
+msgstr "يمكن حذف صلاحية"
+
+msgid "Can view permission"
+msgstr "يمكن عرض صلاحية"
+
+msgid "Can add Priority Level"
+msgstr "يمكن إضافة مستوى أولوية"
+
+msgid "Can change Priority Level"
+msgstr "يمكن تعديل مستوى أولوية"
+
+msgid "Can delete Priority Level"
+msgstr "يمكن حذف مستوى أولوية"
+
+msgid "Can view Priority Level"
+msgstr "يمكن عرض مستوى أولوية"
+
+msgid "Can add session"
+msgstr "يمكن إضافة جلسة"
+
+msgid "Can change session"
+msgstr "يمكن تعديل جلسة"
+
+msgid "Can delete session"
+msgstr "يمكن حذف جلسة"
+
+msgid "Can view session"
+msgstr "يمكن عرض جلسة"
+
+msgid "Can add Stage Permission"
+msgstr "يمكن إضافة صلاحية المرحلة"
+
+msgid "Can change Stage Permission"
+msgstr "يمكن تعديل صلاحية المرحلة"
+
+msgid "Can delete Stage Permission"
+msgstr "يمكن حذف صلاحية المرحلة"
+
+msgid "Can view Stage Permission"
+msgstr "يمكن عرض صلاحية المرحلة"
+
+msgid "Can add System Setting"
+msgstr "يمكن إضافة إعدادات النظام"
+
+msgid "Can change System Setting"
+msgstr "يمكن تعديل إعدادات النظام"
+
+msgid "Can delete System Setting"
+msgstr "يمكن حذف إعدادات النظام"
+
+msgid "Can view System Setting"
+msgstr "يمكن عرض إعدادات النظام"
+
+msgid "Can add User"
+msgstr "يمكن إضافة مستخدم"
+
+msgid "Can change User"
+msgstr "يمكن تعديل مستخدم"
+
+msgid "Can delete User"
+msgstr "يمكن حذف مستخدم"
+
+msgid "Can view User"
+msgstr "يمكن عرض مستخدم"
+
+msgid "General"
+msgstr "عام"
+
+msgid "Appearance"
+msgstr "المظهر"
+
+msgid "Security"
+msgstr "الأمان"
+
+msgid "Category"
+msgstr "التصنيف"
+
+msgid "System is Live"
+msgstr "النظام يعمل"
+
+msgid "Maintenance Mode is ON"
+msgstr "وضع الصيانة مفعل"
+
+msgid ""
+"Only administrators can access the system. All other users will see a "
+"maintenance page."
+msgstr ""
+"فقط المسؤولون يمكنهم الوصول للنظام. باقي المستخدمين سيشاهدون صفحة الصيانة."
+
+msgid "All users can access the system normally."
+msgstr "جميع المستخدمين يمكنهم الوصول للنظام بشكل طبيعي."
+
+msgid "Disable Maintenance Mode"
+msgstr "تعطيل وضع الصيانة"
+
+msgid "Enable Maintenance Mode"
+msgstr "تفعيل وضع الصيانة"
+
+msgid "System Health"
+msgstr "صحة النظام"
+
+msgid "System environment and status"
+msgstr "بيئة النظام وحالته"
+
+msgid "Active Sessions"
+msgstr "الجلسات النشطة"
+
+msgid "Database & Cache"
+msgstr "قاعدة البيانات والتخزين المؤقت"
+
+msgid "Optimization and maintenance tools"
+msgstr "أدوات التحسين والصيانة"
+
+msgid "Optimize Database (VACUUM)"
+msgstr "تحسين قاعدة البيانات (VACUUM)"
+
+msgid "Clear All Sessions"
+msgstr "مسح جميع الجلسات"
+
+msgid ""
+"Optimization compacts the database. Clearing sessions logs out all users."
+msgstr "التحسين يضغط قاعدة البيانات. مسح الجلسات يسجل خروج جميع المستخدمين."
+
+msgid "System Logs"
+msgstr "سجلات النظام"
+
+msgid "Recent system log entries"
+msgstr "آخر إدخالات سجلات النظام"
+
+msgid "Click Refresh to load logs"
+msgstr "اضغط تحديث لتحميل السجلات"
+
+msgid ""
+"Delete all NCRs, stages, audit logs, and settings from the database. Users "
+"and workflow stage definitions will be preserved. This action cannot be "
+"undone."
+msgstr ""
+"حذف جميع NCRs والمراحل وسجلات التدقيق والإعدادات من قاعدة البيانات. "
+"المستخدمون وتعريفات مراحل العمل سيتم الاحتفاظ بها. هذا الإجراء لا يمكن "
+"التراجع عنه."
+
+msgid "Enable or disable system maintenance mode"
+msgstr "تفعيل أو تعطيل وضع الصيانة للنظام"
+
+msgid "Create Backup Now"
+msgstr "إنشاء نسخة احتياطية الآن"
+
+msgid "Check"
+msgstr "فحص"
+
+msgid "Refresh"
+msgstr "تحديث"
+
+msgid "Platform"
+msgstr "المنصة"
+
+msgid "Maintenance mode %(status)s"
+msgstr "وضع الصيانة %(status)s"
+
+msgid "enabled"
+msgstr "مفعل"
+
+msgid "disabled"
+msgstr "معطل"
+
+msgid "System logs cleared successfully"
+msgstr "تم حذف سجلات النظام بنجاح"
+
+msgid "Failed to clear logs: %(error)s"
+msgstr "فشل حذف السجلات: %(error)s"
+
+msgid "All %(count)d session(s) cleared"
+msgstr "تم مسح %(count)d جلسة"
+
+msgid "Failed to clear sessions: %(error)s"
+msgstr "فشل مسح الجلسات: %(error)s"
+
+msgid "Database optimized successfully"
+msgstr "تم تحسين قاعدة البيانات بنجاح"
+
+msgid "Optimization failed: %(error)s"
+msgstr "فشل التحسين: %(error)s"
+
+msgid "Backup deleted: %(name)s"
+msgstr "تم حذف النسخة الاحتياطية: %(name)s"
+
+msgid "Deletion failed: %(error)s"
+msgstr "فشل الحذف: %(error)s"
+
+msgid "Delete this backup? This cannot be undone."
+msgstr "حذف هذه النسخة الاحتياطية؟ هذا لا يمكن التراجع عنه."
+
+msgid "Module Permission"
+msgstr "صلاحية الوحدة"
+
+msgid "Module Permissions"
+msgstr "صلاحيات الوحدات"
+
+msgid "Module"
+msgstr "الوحدة"
+
+msgid "Can Access"
+msgstr "يمكن الوصول"
+
+msgid ""
+"Control which modules (Dashboard, NCR List, Reports) each role can access"
+msgstr "التحكم في إظهار لوحة التحكم وقائمة NCR والتقارير لكل دور"
+
+msgid "Save Module Permissions"
+msgstr "حفظ صلاحيات الوحدات"
+
+msgid "Staff users bypass all module restrictions."
+msgstr "المسؤولون (Staff) لا تشملهم قيود صلاحيات الوحدات."
+
+msgid "Module permissions updated successfully"
+msgstr "تم تحديث صلاحيات الوحدات بنجاح"
+
+msgid "Access Restricted"
+msgstr "الوصول مقيد"
+
+msgid "You do not have permission to access this page."
+msgstr "ليس لديك صلاحية الوصول إلى هذه الصفحة."
+
+msgid ""
+"Please contact your system administrator to grant you the necessary access."
+msgstr "يرجى التواصل مع مسؤول النظام لمنحك الصلاحية اللازمة."
+
+msgid "No Access"
+msgstr "لا توجد صلاحية"
+
+msgid "Dashboard Permission"
+msgstr "صلاحية لوحة التحكم"
+
+msgid "Dashboard Permissions"
+msgstr "صلاحيات لوحة التحكم"
+
+msgid "Widget"
+msgstr "العنصر"
+
+msgid "Dashboard Widget Permissions"
+msgstr "صلاحيات عناصر لوحة التحكم"
+
+msgid "Show or hide dashboard sections per role"
+msgstr "إظهار أو إخفاء أقسام لوحة التحكم لكل دور"
+
+msgid "Save Dashboard Permissions"
+msgstr "حفظ صلاحيات لوحة التحكم"
+
+msgid "Staff users see all dashboard sections regardless."
+msgstr "المسؤولون (Staff) يشاهدون جميع الأقسام بغض النظر عن الصلاحيات."
+
+msgid "Dashboard permissions updated successfully"
+msgstr "تم تحديث صلاحيات لوحة التحكم بنجاح"
+
+msgid "Quality Details"
+msgstr "تفاصيل الجودة"
+
+msgid "Non-Conformance Description & Corrective Action"
+msgstr "وصف عدم المطابقة والإجراء التصحيحي"
+
+msgid "Describe each finding and the corresponding corrective action"
+msgstr "صف كل ملاحظة والإجراء التصحيحي المقابل"
+
+msgid "Material Cost"
+msgstr "تكلفة الخامات / المواد"
+
+msgid "Cost of materials used for correction"
+msgstr "تكلفة المواد المستخدمة في التصحيح"
+
+msgid "Responsible Departments"
+msgstr "الأقسام المسؤولة"
+
+msgid "Responsible Department"
+msgstr "القسم المسئول"
+
+msgid "Select the department(s) responsible for the issue"
+msgstr "اختر القسم أو الأقسام المسؤولة عن المشكلة"
+
+msgid "Responsible Person"
+msgstr "الشخص المسئول"
+
+msgid "Name of responsible person"
+msgstr "اسم الشخص المسؤول"
+
+msgid "Approved By"
+msgstr "اعتماد بواسطة"
+
+msgid "Confirm and approve these quality details"
+msgstr "تأكيد واعتماد تفاصيل الجودة هذه"
+
+msgid "Quality Manager"
+msgstr "مدير الجودة"
+
+msgid "Quality Manager Approved"
+msgstr "معتمد من مدير الجودة"
+
+msgid "Project Manager"
+msgstr "مدير المشروع"
+
+msgid "Project Manager Approved"
+msgstr "معتمد من مدير المشروع"
+
+msgid "Direct Manager"
+msgstr "المدير المباشر"
+
+msgid "Direct Manager Approved"
+msgstr "معتمد من المدير المباشر"
+
+msgid "Not Approved"
+msgstr "غير معتمد"
+
+msgid "Save Quality Details"
+msgstr "حفظ تفاصيل الجودة"
+
+msgid "Quality details saved successfully"
+msgstr "تم حفظ تفاصيل الجودة بنجاح"
+
+msgid "Back to NCR"
+msgstr "العودة إلى NCR"
+
+msgid "Description 1"
+msgstr "الوصف ١"
+
+msgid "Description 2"
+msgstr "الوصف ٢"
+
+msgid "Description 3"
+msgstr "الوصف ٣"
+
+msgid "Description 4"
+msgstr "الوصف ٤"
+
+msgid "Description 5"
+msgstr "الوصف ٥"
+
+msgid "Description 6"
+msgstr "الوصف ٦"
+
+msgid "Description 7"
+msgstr "الوصف ٧"
+
+msgid "Description 8"
+msgstr "الوصف ٨"
+
+msgid "Description 9"
+msgstr "الوصف ٩"
+
+msgid "Description 10"
+msgstr "الوصف ١٠"
+
+msgid "Description 11"
+msgstr "الوصف ١١"
+
+msgid "Description 12"
+msgstr "الوصف ١٢"
+
+msgid "Description 13"
+msgstr "الوصف ١٣"
+
+msgid "Description 14"
+msgstr "الوصف ١٤"
+
+msgid "Description 15"
+msgstr "الوصف ١٥"
+
+msgid "Audit Summary"
+msgstr "ملخص التدقيق"
+
+msgid "Average Efficiency"
+msgstr "متوسط الكفاءة"
+
+msgid "Priority Cards"
+msgstr "بطاقات الأولويات"
+
+msgid "Maintenance Mode"
+msgstr "وضع الصيانة"
+
+msgid "Operations"
+msgstr "التشغيل"
+
+msgid "Technical"
+msgstr "الفني"
+
+msgid "Design"
+msgstr "التصميم"
+
+msgid "Production"
+msgstr "الإنتاج"
+
+msgid "Quality Control"
+msgstr "مراقبة الجودة"
+
+msgid "Customer"
+msgstr "العميل"
+
+msgid "Project"
+msgstr "المشروع"
+
+msgid "Sales"
+msgstr "المبيعات"
+
+msgid "Delivery"
+msgstr "التسليم"
+
+msgid "Dimension"
+msgstr "الأبعاد"
+
+msgid "Store"
+msgstr "المخزن"
+
+msgid "NCR Quality Details"
+msgstr "تفاصيل جودة NCR"
+
+msgid "Quality Approval Permission"
+msgstr "صلاحية اعتماد الجودة"
+
+msgid "Quality Approval Permissions"
+msgstr "صلاحيات اعتماد الجودة"
+
+msgid "Approval Type"
+msgstr "نوع الاعتماد"
+
+msgid "Can Approve"
+msgstr "يمكنه الاعتماد"
+
+msgid ""
+"Control which roles can approve Quality Manager / Project Manager / Direct "
+"Manager"
+msgstr ""
+"التحكم في الأدوار التي يمكنها اعتماد مدير الجودة / مدير المشروع / المدير "
+"المباشر"
+
+msgid "Save Approval Permissions"
+msgstr "حفظ صلاحيات الاعتماد"
+
+msgid "Staff users can approve all types regardless."
+msgstr "المسؤولون (Staff) يمكنهم اعتماد جميع الأنواع بغض النظر."
+
+msgid "Approval permissions updated successfully"
+msgstr "تم تحديث صلاحيات الاعتماد بنجاح"
+
+msgid "Can Approve (Quality Manager)"
+msgstr "يمكنه اعتماد (مدير الجودة)"
+
+msgid "Can Approve (Project Manager)"
+msgstr "يمكنه اعتماد (مدير المشروع)"
+
+msgid "Can Approve (Direct Manager)"
+msgstr "يمكنه اعتماد (المدير المباشر)"
+
+msgid "Key"
+msgstr "المفتاح"
+
+msgid "Value"
+msgstr "القيمة"
+
+msgid "User Permission Override"
+msgstr "تجاوز صلاحية المستخدم"
+
+msgid "User Permission Overrides"
+msgstr "تجاوزات صلاحية المستخدم"
+
+msgid "Module Permissions (Dashboard / NCR List / Reports)"
+msgstr "صلاحيات الوحدات (لوحة التحكم / قائمة NCR / التقارير)"
+
+msgid "Showing only NCRs at your role's stages"
+msgstr "عرض NCRs الخاصة بمراحل دورك فقط"
+
+msgid "User Information"
+msgstr "بيانات المستخدم"
+
+msgid "Access Permissions"
+msgstr "صلاحيات الوصول"
+
+msgid "Select all permissions for this user"
+msgstr "اختر كل الصلاحيات لهذا المستخدم"
+
+msgid "System Permissions"
+msgstr "صلاحيات النظام"
+
+msgid "Search by NCR#, Project, Contract#"
+msgstr "بحث برقم NCR أو المشروع أو العقد"
+
+msgid "Can Edit Quality Details"
+msgstr "يمكن تعديل تفاصيل الجودة"
+
+msgid "Save Quality Details"
+msgstr "حفظ تفاصيل الجودة"
+
+msgid "Quality Details"
+msgstr "تفاصيل الجودة"
+
+msgid "Material Cost (KWD)"
+msgstr "تكلفة المواد (د.ك)"
+
+msgid "Responsible Departments"
+msgstr "الأقسام المسؤولة"
+
+msgid "Approvals"
+msgstr "الاعتمادات"
+
+msgid "You do not have permission to edit quality details"
+msgstr "ليس لديك صلاحية تعديل تفاصيل الجودة"
+
+msgid "NCR Description and Corrective Action"
+msgstr "وصف عدم المطابقة والإجراء التصحيحي"
+
+msgid "Describe each observation and the corresponding corrective action"
+msgstr "قم بوصف كل ملاحظة والإجراء التصحيحي المقابل"
+
+msgid "Measurements"
+msgstr "القياسات / الأبعاد"
+
+msgid "Engineering"
+msgstr "الهندسة"
+
+msgid "403 - Access Denied"
+msgstr "وصول ممنوع"
+
+msgid ""
+"You do not have the required permissions to access this page. Please contact"
+" your administrator if you believe this is an error."
+msgstr ""
+"ليس لديك الصلاحيات المطلوبة للوصول إلى هذه الصفحة. يُرجى التواصل مع المسؤول "
+"إذا كنت تعتقد أن هذا خطأ."
+
+msgid "Access"
+msgstr "وصول"
+
+msgid "Access Denied"
+msgstr "وصول ممنوع"
+
+msgid "Add Role"
+msgstr "إضافة دور"
+
+msgid "Admin Login"
+msgstr "تسجيل دخول المشرف"
+
+msgid ""
+"An unexpected error occurred. Our technical team has been notified. Please "
+"try again later."
+msgstr "حدث خطأ غير متوقع. تم إبلاغ الفريق الفني. يرجى المحاولة لاحقاً."
+
+msgid "Approval Permissions"
+msgstr "صلاحيات الاعتماد"
+
+msgid "Approval permissions updated"
+msgstr "تم تحديث صلاحيات الاعتماد"
+
+msgid "Approved"
+msgstr "معتمد"
+
+msgid "Are you sure you want to delete this NCR?"
+msgstr "هل أنت متأكد من حذف NCR هذا؟"
+
+msgid "Are you sure? This action cannot be undone."
+msgstr "هل أنت متأكد؟ هذا الإجراء لا يمكن التراجع عنه."
+
+msgid "Assign"
+msgstr "تعيين"
+
+msgid "Back to Dashboard"
+msgstr "العودة للوحة التحكم"
+
+msgid "Back to Permissions"
+msgstr "العودة للصلاحيات"
+
+msgid "Bad Request"
+msgstr "طلب غير صالح"
+
+msgid "Can Approve Direct Manager"
+msgstr "يمكن اعتماد المدير المباشر"
+
+msgid "Can Approve Project Manager"
+msgstr "يمكن اعتماد مدير المشروع"
+
+msgid "Can Approve Quality Manager"
+msgstr "يمكن اعتماد مدير الجودة"
+
+msgid "Can Assign"
+msgstr "يمكن التعيين"
+
+msgid "Can Complete"
+msgstr "يمكن الإكمال"
+
+msgid "Can View"
+msgstr "يمكن العرض"
+
+msgid "Cannot delete role \"%(name)s\": assigned to %(count)d user(s)."
+msgstr "لا يمكن حذف الدور \"%(name)s\": مستخدم لـ %(count)d مستخدم(ين)."
+
+msgid "Cannot delete role \"%(name)s\": it is assigned to existing users."
+msgstr "لا يمكن حذف الدور \"%(name)s\": مستخدم للمستخدمين الحاليين."
+
+msgid "Code"
+msgstr "الكود"
+
+msgid "Code and Name are required"
+msgstr "الكود والاسم مطلوبان"
+
+msgid ""
+"Comma-separated role codes (e.g. QUALITY,TECHNICAL). Leave blank for all "
+"roles."
+msgstr ""
+"أكواد الأدوار مفصولة بفواصل (مثال: QUALITY,TECHNICAL). اترك فارغاً لجميع "
+"الأدوار."
+
+msgid "Control which roles can access each module"
+msgstr "التحكم في الأدوار التي يمكنها الوصول لكل وحدة"
+
+msgid "Control which roles can approve each approval type"
+msgstr "التحكم في الأدوار التي يمكنها اعتماد كل نوع اعتماد"
+
+msgid "Control widget visibility per role"
+msgstr "التحكم في إظهار العناصر لكل دور"
+
+msgid "Create Group"
+msgstr "إنشاء مجموعة"
+
+msgid "Create Role"
+msgstr "إنشاء دور"
+
+msgid "Dashboard permissions updated"
+msgstr "تم تحديث صلاحيات لوحة التحكم"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Date Joined"
+msgstr "تاريخ الانضمام"
+
+msgid "Delays"
+msgstr "التأخيرات"
+
+msgid "Delete Role"
+msgstr "حذف الدور"
+
+msgid "Delete this role and all its permissions?"
+msgstr "حذف هذا الدور وجميع صلاحياته؟"
+
+msgid "Early"
+msgstr "مبكر"
+
+msgid "Edit Group"
+msgstr "تعديل المجموعة"
+
+msgid "Edit Role"
+msgstr "تعديل الدور"
+
+msgid "Groups"
+msgstr "المجموعات"
+
+msgid "Invalid min delay days value"
+msgstr "قيمة الحد الأدنى لأيام التأخير غير صالحة"
+
+msgid "Leave blank to keep current"
+msgstr "اترك فارغاً للاحتفاظ بالحالي"
+
+msgid "Manage Django auth groups and assign permissions"
+msgstr "إدارة مجموعات صلاحيات Django وتعيين الصلاحيات"
+
+msgid "Manage user accounts, roles, and permissions"
+msgstr "إدارة حسابات المستخدمين والأدوار والصلاحيات"
+
+msgid "Manage users, roles, permission groups, and access matrices"
+msgstr "إدارة المستخدمين والأدوار ومجموعات الصلاحيات ومصفوفات الوصول"
+
+msgid "Members"
+msgstr "الأعضاء"
+
+msgid "Model"
+msgstr "النموذج"
+
+msgid "Module permissions updated"
+msgstr "تم تحديث صلاحيات الوحدات"
+
+msgid "NCR Tracking & Management System"
+msgstr "نظام تتبع وإدارة NCR"
+
+msgid "No changes detected"
+msgstr "لم يتم اكتشاف أي تغييرات"
+
+msgid "No groups defined."
+msgstr "لا توجد مجموعات محددة."
+
+msgid "No stage permissions defined."
+msgstr "لا توجد صلاحيات مراحل محددة."
+
+msgid "No users found."
+msgstr "لم يتم العثور على مستخدمين."
+
+msgid "No users with this role."
+msgstr "لا يوجد مستخدمون بهذا الدور."
+
+msgid "None"
+msgstr "لا شيء"
+
+msgid "Override role-based approval permissions for this user"
+msgstr "تجاوز صلاحيات الاعتماد المستندة إلى الدور لهذا المستخدم"
+
+msgid "Page Not Found"
+msgstr "الصفحة غير موجودة"
+
+msgid "Permissions Management"
+msgstr "إدارة الصلاحيات"
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Retry"
+msgstr "إعادة المحاولة"
+
+msgid "Role \"%(code)s\" already exists"
+msgstr "الدور \"%(code)s\" موجود بالفعل"
+
+msgid "Role \"%(name)s\" created successfully"
+msgstr "تم إنشاء الدور \"%(name)s\" بنجاح"
+
+msgid "Role \"%(name)s\" created with default permissions"
+msgstr "تم إنشاء الدور \"%(name)s\" مع الصلاحيات الافتراضية"
+
+msgid "Role \"%(name)s\" deleted"
+msgstr "تم حذف الدور \"%(name)s\""
+
+msgid "Role \"%(name)s\" deleted successfully"
+msgstr "تم حذف الدور \"%(name)s\" بنجاح"
+
+msgid "Role \"%(name)s\" updated"
+msgstr "تم تحديث الدور \"%(name)s\""
+
+msgid "Role \"%(name)s\" updated successfully"
+msgstr "تم تحديث الدور \"%(name)s\" بنجاح"
+
+msgid "Role Code"
+msgstr "كود الدور"
+
+msgid "Role {{ role.display_name }}"
+msgstr "الدور {{ role.display_name }}"
+
+msgid "Roles"
+msgstr "الأدوار"
+
+msgid "Roles & Permissions"
+msgstr "الأدوار والصلاحيات"
+
+msgid "Search groups..."
+msgstr "بحث عن مجموعات..."
+
+msgid "Search users..."
+msgstr "بحث عن مستخدمين..."
+
+msgid "Select the permissions for this group"
+msgstr "اختر الصلاحيات لهذه المجموعة"
+
+msgid "Server Error"
+msgstr "خطأ في الخادم"
+
+msgid "Staff Status"
+msgstr "حالة المسؤول"
+
+msgid "Staff users bypass all module restrictions"
+msgstr "مستخدمو Staff يتجاوزون جميع قيود الوحدات"
+
+msgid "Staff users bypass all permission restrictions"
+msgstr "مستخدمو Staff يتجاوزون جميع قيود الصلاحيات"
+
+msgid "Staff users bypass all restrictions"
+msgstr "مستخدمو Staff يتجاوزون جميع القيود"
+
+msgid "Staff users can approve all types"
+msgstr "مستخدمو Staff يمكنهم اعتماد جميع الأنواع"
+
+msgid "Staff users see all dashboard sections"
+msgstr "مستخدمو Staff يشاهدون جميع أقسام لوحة التحكم"
+
+msgid "Stage Permission"
+msgstr "صلاحية المرحلة"
+
+msgid "Stage permissions updated"
+msgstr "تم تحديث صلاحيات المراحل"
+
+msgid "Stage-level view, complete, and assign permissions"
+msgstr "صلاحيات العرض والإكمال والتعيين على مستوى المرحلة"
+
+msgid ""
+"The page you are looking for does not exist or has been moved. Please check "
+"the URL or navigate back to the dashboard."
+msgstr ""
+"الصفحة التي تبحث عنها غير موجودة أو تم نقلها. يرجى التحقق من الرابط أو "
+"العودة للوحة التحكم."
+
+msgid ""
+"The request could not be processed due to invalid syntax or parameters."
+msgstr "تعذرت معالجة الطلب بسبب بناء جملة أو معاملات غير صالحة."
+
+msgid "These override role-based approval permissions for this user"
+msgstr "هذه تتجاوز صلاحيات الاعتماد المستندة إلى الدور لهذا المستخدم"
+
+msgid "This action cannot be undone."
+msgstr "هذا الإجراء لا يمكن التراجع عنه."
+
+msgid "Toggle theme"
+msgstr "تبديل السمة"
+
+msgid "Type DELETE"
+msgstr "اكتب DELETE"
+
+msgid "Updated"
+msgstr "تم التحديث"
+
+msgid "User Info"
+msgstr "معلومات المستخدم"
+
+msgid "User account details"
+msgstr "تفاصيل حساب المستخدم"
+
+msgid "User {{ edit_user.username }}"
+msgstr "المستخدم {{ edit_user.username }}"
+
+msgid "Username..."
+msgstr "اسم المستخدم..."
+
+msgid "V = View, C = Complete, A = Assign"
+msgstr "ع = عرض، ك = إكمال، ت = تعيين"
+
+msgid "View / Complete / Assign permissions per stage and role"
+msgstr "صلاحيات العرض/الإكمال/التعيين لكل مرحلة ودور"
+
+msgid "Welcome"
+msgstr "مرحباً"
+
+msgid "Which approval types this role can approve"
+msgstr "أنواع الاعتماد التي يمكن لهذا الدور اعتمادها"
+
+msgid "Which dashboard widgets this role can view"
+msgstr "عناصر لوحة التحكم التي يمكن لهذا الدور عرضها"
+
+msgid "Which modules this role can access"
+msgstr "الوحدات التي يمكن لهذا الدور الوصول إليها"
+
+msgid "You do not have permission to complete this stage"
+msgstr "ليس لديك صلاحية إكمال هذه المرحلة"
+
+msgid "You do not have permission to edit"
+msgstr "ليس لديك صلاحية التعديل"
+
+msgid ""
+"You do not have permission to view NCR data. Please contact your "
+"administrator."
+msgstr "ليس لديك صلاحية عرض بيانات NCR. يرجى التواصل مع المسؤول."
+
+msgid "e.g. MANAGER"
+msgstr "مثال: MANAGER"
+
+msgid "perms"
+msgstr "صلاحيات"
+
+msgid "user"
+msgstr "مستخدم"
+
+msgid "users"
+msgstr "مستخدمين"
+
+msgid "with this role"
+msgstr "بهذا الدور"
+
+msgid "%(stage)s - %(field)s: %(error)s"
+msgstr ""
+
+msgid "Checking..."
+msgstr ""
+
+msgid "Failed to load logs"
+msgstr ""
+
+msgid "Health check failed"
+msgstr ""
+
+msgid "Loading..."
+msgstr ""
+
+msgid "No log entries found"
+msgstr ""
+
+msgid "Running checks..."
+msgstr ""

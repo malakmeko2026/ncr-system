@@ -1,0 +1,348 @@
+{% extends 'base.html' %}
+{% load static i18n ncr_extras %}
+
+{% block title %}{{ ncr.ncr_number }} - {% trans "NCR" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <a href="{% url 'ncr:list' %}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i> {% trans "Back" %}
+        </a>
+        <h4 class="fw-bold d-inline ms-2">{{ ncr.ncr_number }}</h4>
+        {% if ncr.old_number %}
+            <span class="badge bg-secondary fs-6">{{ ncr.old_number }}</span>
+        {% endif %}
+        <span class="badge {% if ncr.status == 'OPEN' %}bg-warning{% elif ncr.status == 'IN_PROGRESS' %}bg-info{% else %}bg-success{% endif %} fs-6">
+            {{ ncr.get_status_display }}
+        </span>
+        <span class="badge {{ ncr.priority_badge_class }} fs-6"{% if ncr.priority_badge_style %} style="{{ ncr.priority_badge_style }}"{% endif %}>
+            {{ ncr.priority_display }}
+        </span>
+    </div>
+    <div>
+        <a href="{% url 'ncr:quality_details' ncr.pk %}" class="btn btn-outline-info me-2">
+            <i class="bi bi-clipboard-check"></i> {% trans "Quality Details" %}
+        </a>
+        {% if perms.ncr.change_ncr %}
+        <a href="{% url 'ncr:update' ncr.pk %}" class="btn btn-primary">
+            <i class="bi bi-pencil"></i> {% trans "Edit" %}
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm rounded-4 mb-3">
+            <div class="card-header bg-white border-0 pt-3">
+                <h5 class="fw-bold"><i class="bi bi-info-circle"></i> {% trans "NCR Information" %}</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="text-muted small">{% trans "NCR #" %}</label>
+                        <p class="fw-semibold">{{ ncr.ncr_number }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-muted small">{% trans "Contract #" %}</label>
+                        <p class="fw-semibold">{{ ncr.old_number|default:'-' }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-muted small">{% trans "Project / Customer" %}</label>
+                        <p class="fw-semibold">{{ ncr.project_name }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-muted small">{% trans "Responsible Engineer" %}</label>
+                        <p class="fw-semibold">{% if ncr.engineer %}{{ ncr.engineer.name }}{% else %}-{% endif %}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="text-muted small">{% trans "Discovery Date" %}</label>
+                        <p class="fw-semibold">{{ ncr.discovery_date|date:"Y-m-d"|default:'-' }}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="text-muted small">{% trans "Priority" %}</label>
+                        <p>
+                            <span class="badge {{ ncr.priority_badge_class }} fs-6"{% if ncr.priority_badge_style %} style="{{ ncr.priority_badge_style }}"{% endif %}>
+                                {{ ncr.priority_display }}
+                            </span>
+                        </p>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="text-muted small">{% trans "Status" %}</label>
+                        <p>
+                            <span class="badge {% if ncr.status == 'OPEN' %}bg-warning{% elif ncr.status == 'IN_PROGRESS' %}bg-info{% else %}bg-success{% endif %} fs-6">
+                                {{ ncr.get_status_display }}
+                            </span>
+                        </p>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="text-muted small">{% trans "Current Stage" %}</label>
+                        <p class="fw-semibold">{{ ncr.get_current_stage_name }}</p>
+                    </div>
+                    {% if ncr.closed_at %}
+                    <div class="col-md-4">
+                        <label class="text-muted small">{% trans "Closed Date" %}</label>
+                        <p class="fw-semibold text-success">{{ ncr.closed_at|date:"Y-m-d H:i" }}</p>
+                    </div>
+                    {% endif %}
+                    <div class="col-12">
+                        <label class="text-muted small">{% trans "Description" %}</label>
+                        <p>{{ ncr.description|linebreaks }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white border-0 pt-3">
+                <h5 class="fw-bold"><i class="bi bi-diagram-3"></i> {% trans "Workflow Stages" %}</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead class="table-light">
+                            <tr>
+                                <th>{% trans "Stage" %}</th>
+                                <th>{% trans "Planned" %}</th>
+                                <th>{% trans "Actual" %}</th>
+                                <th>{% trans "Delay / Saved" %}</th>
+                                <th>{% trans "Efficiency" %}</th>
+                                <th>{% trans "Performance" %}</th>
+                                <th>{% trans "Start Date" %}</th>
+                                <th>{% trans "Installation End" %}</th>
+                                <th>{% trans "Status" %}</th>
+                                <th>{% trans "Action" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for stage in ncr.stages.all %}
+                            <tr class="{% if stage.stage.order == ncr.current_stage_order and not stage.is_completed %}table-warning{% endif %}">
+                                <td>
+                                    <span class="fw-semibold">{{ stage.stage.display_name }}</span>
+                                    <small class="text-muted d-block">({{ stage.stage.name }})</small>
+                                </td>
+                                <td>{{ stage.stage.planned_days }} {% trans "days" %}</td>
+                                <td>{{ stage.actual_days|default:'-' }} {% if stage.actual_days %}{% trans "days" %}{% endif %}</td>
+                                <td>
+                                    {% if stage.delay_days > 0 %}
+                                        <span class="text-danger fw-bold">+{{ stage.delay_days }} {% trans "days" %}</span>
+                                    {% elif stage.saved_days > 0 %}
+                                        <span class="text-success fw-bold">-{{ stage.saved_days }} {% trans "days" %}</span>
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if stage.efficiency %}
+                                        <div class="progress" style="height: 6px;">
+                                            <div class="progress-bar {% if stage.efficiency >= 100 %}bg-success{% elif stage.efficiency >= 50 %}bg-warning{% else %}bg-danger{% endif %}" style="width: {{ stage.efficiency|floatformat:0 }}%"></div>
+                                        </div>
+                                        <small>{{ stage.efficiency|floatformat:1 }}%</small>
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge {% if stage.performance == 'EXCELLENT' %}bg-success{% elif stage.performance == 'GOOD' %}bg-info{% elif stage.performance == 'DELAYED' %}bg-danger{% else %}bg-secondary{% endif %}">
+                                        {{ stage.get_performance_display }}
+                                    </span>
+                                </td>
+                                <td><small>{% if stage.start_date %}{{ stage.start_date|date:"Y-m-d H:i" }}{% else %}-{% endif %}</small></td>
+                                <td><small>{% if stage.end_date %}{{ stage.end_date|date:"Y-m-d H:i" }}{% else %}-{% endif %}</small></td>
+                                <td>
+                                    {% if stage.is_completed %}
+                                        <i class="bi bi-check-circle-fill text-success"></i>
+                                    {% elif stage.stage.order == ncr.current_stage_order %}
+                                        <i class="bi bi-arrow-right-circle-fill text-primary"></i> {% trans "Current" %}
+                                    {% else %}
+                                        <i class="bi bi-hourglass-split text-secondary"></i>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if not stage.is_completed %}
+                                        {% if stage_perms|dict_key:stage.pk|dict_key:'can_complete' %}
+                                        <button type="button" class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#stageModal{{ stage.pk }}">
+                                            <i class="bi bi-check-lg"></i> {% trans "Complete" %}
+                                        </button>
+                                        {% else %}
+                                        <span class="text-muted small">-</span>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="text-muted small">{% trans "Done" %}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 mb-3">
+            <div class="card-header bg-white border-0 pt-3">
+                <h5 class="fw-bold"><i class="bi bi-clock-history"></i> {% trans "Timeline" %}</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex mb-3">
+                    <div class="me-3 text-center" style="min-width: 36px;">
+                        <div class="rounded-circle bg-info d-inline-flex" style="width: 36px; height: 36px; align-items:center; justify-content:center;">
+                            <i class="bi bi-calendar-event text-white"></i>
+                        </div>
+                        <div class="vr mx-auto" style="height: 20px;"></div>
+                    </div>
+                    <div>
+                        <p class="mb-0 fw-semibold">{% trans "Discovery Date" %}</p>
+                        <small class="text-muted">{{ ncr.discovery_date|date:"Y-m-d"|default:_("Not set") }}</small>
+                    </div>
+                </div>
+                {% for stage in ncr.stages.all %}
+                {% with cum_planned=stage.stage.planned_days|add:0 %}
+                <div class="d-flex mb-3">
+                    <div class="me-3 text-center" style="min-width: 36px;">
+                        <div class="rounded-circle p-2 
+                            {% if stage.is_completed %}bg-success
+                            {% elif stage.stage.order == ncr.current_stage_order %}bg-primary
+                            {% else %}bg-light{% endif %} d-inline-flex" style="width: 36px; height: 36px; align-items:center; justify-content:center;">
+                            <i class="bi {% if stage.is_completed %}bi-check text-white{% elif stage.stage.order == ncr.current_stage_order %}bi-arrow-right text-white{% else %}bi-record{% endif %}"></i>
+                        </div>
+                        {% if not forloop.last %}
+                        <div class="vr mx-auto" style="height: 20px;"></div>
+                        {% endif %}
+                    </div>
+                    <div class="flex-grow-1">
+                        <p class="mb-0 fw-semibold">
+                            {{ stage.stage.display_name }}
+                            <small class="text-muted">({% trans "Day" %} {{ stage.stage.planned_days }})</small>
+                        </p>
+                        <small class="text-muted">
+                            {% if stage.is_completed %}
+                                {% trans "Used" %}: {{ stage.actual_days }} <small>{% trans "day" %}</small> | {% trans "Eff" %}: {{ stage.efficiency|floatformat:0 }}%
+                                {% if stage.delay_days > 0 %}
+                                    <span class="text-danger fw-bold">+{{ stage.delay_days }} <small>{% trans "day" %}</small></span>
+                                {% elif stage.saved_days > 0 %}
+                                    <span class="text-success fw-bold">-{{ stage.saved_days }} <small>{% trans "day" %}</small></span>
+                                {% endif %}
+                            {% elif stage.stage.order == ncr.current_stage_order %}
+                                <span class="text-primary fw-semibold">{% trans "Current" %}</span>
+                            {% else %}
+                                {% trans "Pending" %}
+                            {% endif %}
+                        </small>
+                        {% if stage.is_completed %}
+                        <div class="progress mt-1" style="height: 4px; max-width: 200px;">
+                            <div class="progress-bar {% if stage.efficiency >= 100 %}bg-success{% elif stage.efficiency >= 50 %}bg-warning{% else %}bg-danger{% endif %}" 
+                                 style="width: {{ stage.efficiency|floatformat:0 }}%"></div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endwith %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white border-0 pt-3">
+                <h5 class="fw-bold"><i class="bi bi-activity"></i> {% trans "Activity Log" %}</h5>
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush" style="max-height: 300px; overflow-y: auto;">
+                    {% for log in ncr.audit_logs.all|slice:":20" %}
+                    <li class="list-group-item px-3 py-2">
+                        <small>
+                            <span class="fw-semibold">{{ log.user.username }}</span>
+                            <span class="badge bg-light text-dark">{{ log.get_action_display }}</span>
+                            <br>
+                            <span class="text-muted">{{ log.description }}</span>
+                            <br>
+                            <span class="text-muted small">{{ log.created_at|timesince }} {% trans "ago" %}</span>
+                        </small>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-center text-muted py-3">{% trans "No activity yet" %}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% for stage in ncr.stages.all %}
+{% if not stage.is_completed %}
+<div class="modal fade" id="stageModal{{ stage.pk }}" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ stage.stage.display_name }} - {% trans "Complete" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="{% url 'ncr:complete_stage' ncr.pk stage.pk %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">{% trans "Start Date" %}</label>
+                        <input type="datetime-local" name="start_date" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{% trans "Installation End" %}</label>
+                        <input type="datetime-local" name="end_date" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{% trans "Remarks" %}</label>
+                        <textarea name="remarks" class="form-control" rows="2"></textarea>
+                    </div>
+                    <div class="alert alert-warning mb-3">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        {% trans "This action cannot be undone. Make sure all required data is entered correctly." %}
+                    </div>
+                    <div class="form-check mb-0">
+                        <input type="checkbox" class="form-check-input" id="confirmCheck{{ stage.pk }}" required>
+                        <label class="form-check-label" for="confirmCheck{{ stage.pk }}">
+                            {% trans "I confirm that this stage is complete and all data is accurate" %}
+                        </label>
+                    </div>
+                    <input type="hidden" name="is_completed" value="on">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-success" id="submitBtn{{ stage.pk }}" disabled>
+                        <i class="bi bi-check-lg"></i> {% trans "Complete Stage" %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endfor %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    {% for stage in ncr.stages.all %}
+    {% if not stage.is_completed %}
+    (function() {
+        var form = document.getElementById('stageModal{{ stage.pk }}').querySelector('form');
+        var check = document.getElementById('confirmCheck{{ stage.pk }}');
+        var btn = document.getElementById('submitBtn{{ stage.pk }}');
+        if (check && btn) {
+            check.addEventListener('change', function() {
+                btn.disabled = !this.checked;
+            });
+            form.addEventListener('submit', function() {
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> {% trans "Processing..." %}';
+            });
+        }
+    })();
+    {% endif %}
+    {% endfor %}
+});
+</script>
+{% endblock %}

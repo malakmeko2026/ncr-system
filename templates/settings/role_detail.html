@@ -1,0 +1,267 @@
+{% extends 'base.html' %}
+{% load i18n ncr_extras static %}
+
+{% block title %}{% blocktrans %}Role {{ role.display_name }}{% endblocktrans %} - {% trans "Settings" %} - {% trans "NCR" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <a href="{% url 'settings:permissions' %}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i> {% trans "Back to Permissions" %}
+        </a>
+        <h4 class="fw-bold d-inline ms-2">
+            <i class="bi bi-shield-lock"></i> {{ role.display_name }}
+        </h4>
+        <span class="badge bg-primary fs-6 ms-1">{{ user_count }} {% trans "user" %}{{ user_count|pluralize }}</span>
+        {% if not role.is_active %}
+        <span class="badge bg-secondary ms-1">{% trans "Inactive" %}</span>
+        {% endif %}
+    </div>
+    <div class="d-flex gap-2">
+        <form method="post" action="{% url 'settings:role_delete' role.code %}" class="d-inline" onsubmit="return confirm('{% trans 'Delete this role and all its permissions?' %}')">
+            {% csrf_token %}
+            {% if user_count == 0 %}
+            <button type="submit" class="btn btn-outline-danger btn-sm">
+                <i class="bi bi-trash"></i> {% trans "Delete Role" %}
+            </button>
+            {% endif %}
+        </form>
+        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#editRoleModal">
+            <i class="bi bi-pencil"></i> {% trans "Edit Role" %}
+        </button>
+    </div>
+</div>
+
+<div class="row g-4">
+
+    <!-- Permission Matrices Column -->
+    <div class="col-lg-8">
+
+        <!-- Module Permissions -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-header bg-white border-0 pt-3">
+                <h5 class="fw-bold mb-0"><i class="bi bi-grid-3x3-gap"></i> {% trans "Module Permissions" %}</h5>
+                <small class="text-muted">{% trans "Which modules this role can access" %}</small>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>{% trans "Module" %}</th>
+                                <th class="text-center">{% trans "Access" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for module_key, module_label in MODULE_CHOICES %}
+                            <tr>
+                                <td class="fw-semibold small">{{ module_label }}</td>
+                                <td class="text-center">
+                                    {% if module_perms|dict_key:module_key %}
+                                    <span class="badge bg-success"><i class="bi bi-check-lg"></i></span>
+                                    {% else %}
+                                    <span class="badge bg-light text-muted"><i class="bi bi-x-lg"></i></span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Permissions -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-header bg-white border-0 pt-3">
+                <h5 class="fw-bold mb-0"><i class="bi bi-widgets"></i> {% trans "Dashboard Widget Permissions" %}</h5>
+                <small class="text-muted">{% trans "Which dashboard widgets this role can view" %}</small>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>{% trans "Widget" %}</th>
+                                <th class="text-center">{% trans "View" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for widget_key, widget_label in DASHBOARD_WIDGET_CHOICES %}
+                            <tr>
+                                <td class="fw-semibold small">{{ widget_label }}</td>
+                                <td class="text-center">
+                                    {% if dashboard_perms|dict_key:widget_key %}
+                                    <span class="badge bg-success"><i class="bi bi-check-lg"></i></span>
+                                    {% else %}
+                                    <span class="badge bg-light text-muted"><i class="bi bi-x-lg"></i></span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stage Permissions -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-header bg-white border-0 pt-3">
+                <h5 class="fw-bold mb-0"><i class="bi bi-diagram-3"></i> {% trans "Stage Permissions" %}</h5>
+                <small class="text-muted">{% trans "Stage-level view, complete, and assign permissions" %}</small>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>{% trans "Stage" %}</th>
+                                <th class="text-center">{% trans "View" %}</th>
+                                <th class="text-center">{% trans "Complete" %}</th>
+                                <th class="text-center">{% trans "Assign" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for stage_name, perms in stage_perms.items %}
+                            <tr>
+                                <td class="fw-semibold small">{{ stage_name }}</td>
+                                <td class="text-center">
+                                    {% if perms.view %}
+                                    <span class="badge bg-success"><i class="bi bi-check-lg"></i></span>
+                                    {% else %}
+                                    <span class="badge bg-light text-muted"><i class="bi bi-x-lg"></i></span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-center">
+                                    {% if perms.complete %}
+                                    <span class="badge bg-success"><i class="bi bi-check-lg"></i></span>
+                                    {% else %}
+                                    <span class="badge bg-light text-muted"><i class="bi bi-x-lg"></i></span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-center">
+                                    {% if perms.assign %}
+                                    <span class="badge bg-success"><i class="bi bi-check-lg"></i></span>
+                                    {% else %}
+                                    <span class="badge bg-light text-muted"><i class="bi bi-x-lg"></i></span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="4" class="text-center text-muted py-4">{% trans "No stage permissions defined." %}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Approval Permissions -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-header bg-white border-0 pt-3">
+                <h5 class="fw-bold mb-0"><i class="bi bi-check2-square"></i> {% trans "Approval Permissions" %}</h5>
+                <small class="text-muted">{% trans "Which approval types this role can approve" %}</small>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>{% trans "Approval Type" %}</th>
+                                <th class="text-center">{% trans "Can Approve" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for approval_key, approval_label in APPROVAL_CHOICES %}
+                            <tr>
+                                <td class="fw-semibold small">{{ approval_label }}</td>
+                                <td class="text-center">
+                                    {% if approval_perms|dict_key:approval_key %}
+                                    <span class="badge bg-success"><i class="bi bi-check-lg"></i></span>
+                                    {% else %}
+                                    <span class="badge bg-light text-muted"><i class="bi bi-x-lg"></i></span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Users Column -->
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white border-0 pt-3">
+                <h5 class="fw-bold mb-0"><i class="bi bi-people"></i> {% trans "Users" %}</h5>
+                <small class="text-muted">{{ user_count }} {% trans "user" %}{{ user_count|pluralize }} {% trans "with this role" %}</small>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for u in users %}
+                    <a href="{% url 'settings:user_detail' u.pk %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-2">
+                        <div>
+                            <span class="fw-semibold small">{{ u.username }}</span>
+                            <br><small class="text-muted">{{ u.get_full_name|default:"-" }}</small>
+                        </div>
+                        <div>
+                            {% if u.is_active %}
+                            <span class="badge bg-success small">{% trans "Active" %}</span>
+                            {% else %}
+                            <span class="badge bg-secondary small">{% trans "Inactive" %}</span>
+                            {% endif %}
+                        </div>
+                    </a>
+                    {% empty %}
+                    <div class="list-group-item text-center text-muted py-4">{% trans "No users with this role." %}</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ============ EDIT ROLE MODAL ============ -->
+<div class="modal fade" id="editRoleModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-pencil"></i> {% trans "Edit Role" %}: {{ role.display_name }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="{% url 'settings:role_update' role.code %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-2">
+                        <label class="form-label small fw-medium">{% trans "English Name" %} <span class="text-danger">*</span></label>
+                        <input type="text" name="name" value="{{ role.name }}" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-medium">{% trans "Arabic Name" %}</label>
+                        <input type="text" name="name_ar" value="{{ role.name_ar }}" class="form-control form-control-sm">
+                    </div>
+                    <div class="mb-2">
+                        <div class="form-check form-switch">
+                            <input type="checkbox" name="is_active" class="form-check-input" id="editRoleIsActive" {% if role.is_active %}checked{% endif %}>
+                            <label class="form-check-label small" for="editRoleIsActive">{% trans "Active" %}</label>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-medium">{% trans "Order" %}</label>
+                        <input type="number" name="order" value="{{ role.order }}" class="form-control form-control-sm">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="submit" class="btn btn-primary btn-sm">{% trans "Save Changes" %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

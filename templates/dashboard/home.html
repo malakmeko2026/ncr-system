@@ -1,0 +1,488 @@
+{% extends 'base.html' %}
+{% load static i18n ncr_extras %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block title %}{% trans "Dashboard" %} - {% trans "NCR" %}{% endblock %}
+
+{% block content %}
+{% if not can_view_ncr %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="display-1 text-muted mb-3">
+                <i class="bi bi-shield-exclamation"></i>
+            </div>
+            <h4 class="fw-bold mb-3">{% trans "Welcome" %}, {{ user.get_full_name|default:user.username }}</h4>
+            <p class="text-muted mb-4">
+                {% trans "You do not have permission to view NCR data. Please contact your administrator." %}
+            </p>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold"><i class="bi bi-speedometer2"></i> {% trans "Dashboard" %}</h4>
+    <div class="d-flex gap-2">
+        <a href="{% url 'ncr:create' %}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-circle"></i> {% trans "New NCR" %}
+        </a>
+        <a href="{% url 'reports:list' %}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-file-earmark-bar-graph"></i> {% trans "Reports" %}
+        </a>
+    </div>
+</div>
+
+<!-- Row 1: Main KPIs -->
+<div class="row g-3 mb-4">
+    <div class="col-md">
+        <div class="card border-0 shadow-sm bg-primary text-white rounded-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-1 opacity-75">{% trans "Total NCR" %}</h6>
+                        <h2 class="mb-0 fw-bold">{{ total_ncr }}</h2>
+                    </div>
+                    <i class="bi bi-clipboard-data fs-1 opacity-50"></i>
+                </div>
+                <small class="opacity-75">{% trans "All records" %}</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md">
+        <div class="card border-0 shadow-sm bg-warning text-dark rounded-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-1 opacity-75">{% trans "Open" %}</h6>
+                        <h2 class="mb-0 fw-bold">{{ open_ncr }}</h2>
+                    </div>
+                    <i class="bi bi-folder2-open fs-1 opacity-50"></i>
+                </div>
+                <small class="opacity-75">{% trans "Awaiting action" %}</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md">
+        <div class="card border-0 shadow-sm bg-info text-white rounded-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-1 opacity-75">{% trans "In Progress" %}</h6>
+                        <h2 class="mb-0 fw-bold">{{ in_progress_ncr }}</h2>
+                    </div>
+                    <i class="bi bi-arrow-repeat fs-1 opacity-50"></i>
+                </div>
+                <small class="opacity-75">{% trans "Currently being worked" %}</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md">
+        <div class="card border-0 shadow-sm bg-secondary text-white rounded-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-1 opacity-75">{% trans "Open / In Progress" %}</h6>
+                        <h2 class="mb-0 fw-bold">{{ open_in_progress_ncr }}</h2>
+                    </div>
+                    <i class="bi bi-activity fs-1 opacity-50"></i>
+                </div>
+                <small class="opacity-75">{% trans "Open + In Progress" %}</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md">
+        <div class="card border-0 shadow-sm bg-success text-white rounded-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-1 opacity-75">{% trans "Closed" %}</h6>
+                        <h2 class="mb-0 fw-bold">{{ closed_ncr }}</h2>
+                    </div>
+                    <i class="bi bi-check-circle fs-1 opacity-50"></i>
+                </div>
+                <small>{% trans "Resolved" %}</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Row 2: Secondary KPIs -->
+<div class="row g-3 mb-4">
+    {% if "PRIORITY_CARDS" in visible_widgets %}
+    {% for pc in priority_cards %}
+    <div class="col-md-2">
+        <div class="card border-0 shadow-sm rounded-4 border-start border-4" style="border-color: {{ pc.color }} !important;">
+            <div class="card-body text-center py-2">
+                <h4 class="fw-bold mb-0" style="color: {{ pc.color }}">{{ pc.count }}</h4>
+                <small class="text-muted">{{ pc.priority }}</small>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% if "DELAYED_STAGES" in visible_widgets %}
+    <div class="col-md-2">
+        <div class="card border-0 shadow-sm rounded-4 border-start border-danger border-4">
+            <div class="card-body text-center py-2">
+                <h4 class="fw-bold text-danger mb-0">{{ delayed_stages }}</h4>
+                <small class="text-muted">{% trans "Delayed Stages" %}</small>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    {% if "AVG_EFFICIENCY" in visible_widgets %}
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 border-start border-success border-4">
+            <div class="card-body text-center py-2">
+                <h4 class="fw-bold text-success mb-0">{{ avg_efficiency }}%</h4>
+                <small class="text-muted">{% trans "Avg Efficiency" %}</small>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    {% if "ACTIVE_NCRS" in visible_widgets %}
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 border-start border-primary border-4">
+            <div class="card-body text-center py-2">
+                <h4 class="fw-bold text-primary mb-0">{{ open_ncr|add:in_progress_ncr }}</h4>
+                <small class="text-muted">{% trans "Active NCRs" %}</small>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Row 3: Charts -->
+<div class="row g-3 mb-4">
+    {% if "BY_PRIORITY" in visible_widgets %}
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-3">
+                <h6 class="fw-bold mb-0"><i class="bi bi-pie-chart"></i> {% trans "By Priority" %}</h6>
+            </div>
+            <div class="card-body">
+                <canvas id="priorityChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    {% if "BY_STATUS" in visible_widgets %}
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-3">
+                <h6 class="fw-bold mb-0"><i class="bi bi-bar-chart"></i> {% trans "By Status" %}</h6>
+            </div>
+            <div class="card-body">
+                <canvas id="statusChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    {% if "MONTHLY_TREND" in visible_widgets %}
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-3">
+                <h6 class="fw-bold mb-0"><i class="bi bi-graph-up"></i> {% trans "Monthly Trend" %}</h6>
+            </div>
+            <div class="card-body">
+                <canvas id="monthlyChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Row 4: Stage Charts -->
+<div class="row g-3 mb-4">
+    {% if "STAGE_PERFORMANCE" in visible_widgets %}
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white border-0 pt-3">
+                <h6 class="fw-bold mb-0"><i class="bi bi-graph-up"></i> {% trans "Stage Performance" %}</h6>
+            </div>
+            <div class="card-body">
+                <canvas id="stageChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    {% if "DELAY_BY_STAGE" in visible_widgets %}
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white border-0 pt-3">
+                <h6 class="fw-bold mb-0"><i class="bi bi-clock-history"></i> {% trans "Delay by Stage (Days)" %}</h6>
+            </div>
+            <div class="card-body">
+                <canvas id="delayChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Row 5: Recent NCRs -->
+{% if "RECENT_NCRS" in visible_widgets %}
+<div class="row g-3 mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-header bg-white border-0 pt-3 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold mb-0"><i class="bi bi-clock"></i> {% trans "Recent NCRs" %}</h6>
+                <a href="{% url 'ncr:list' %}" class="btn btn-sm btn-outline-primary">{% trans "View All" %}</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>{% sortable_th 'ncr_number' _('NCR #') request %}</th>
+                                <th>{% sortable_th 'old_number' _('Contract #') request %}</th>
+                                <th>{% sortable_th 'project_name' _('Project / Customer') request %}</th>
+                                <th>{% sortable_th 'current_stage_order' _('Stage') request %}</th>
+                                <th>{% sortable_th 'priority' _('Priority') request %}</th>
+                                <th>{% sortable_th 'status' _('Status') request %}</th>
+                                <th>{% sortable_th 'engineer__name' _('Engineer') request %}</th>
+                                <th>{% sortable_th 'created_at' _('Created') request %}</th>
+                                <th>{% sortable_th 'closed_at' _('Closed Date') request %}</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ncr in recent_ncrs %}
+                            <tr>
+                                <td class="fw-semibold">{{ ncr.ncr_number }}</td>
+                                <td>{{ ncr.old_number|default:'-' }}</td>
+                                <td>{{ ncr.project_name }}</td>
+                                <td><small>{{ ncr.get_current_stage_name }}</small></td>
+                                <td>
+                                    <span class="badge {{ ncr.priority_badge_class }}"{% if ncr.priority_badge_style %} style="{{ ncr.priority_badge_style }}"{% endif %}>
+                                        {{ ncr.priority_display }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge {% if ncr.status == 'OPEN' %}bg-warning{% elif ncr.status == 'IN_PROGRESS' %}bg-info{% else %}bg-success{% endif %}">
+                                        {{ ncr.get_status_display }}
+                                    </span>
+                                </td>
+                                <td><small>{% if ncr.engineer %}{{ ncr.engineer.name }}{% else %}-{% endif %}</small></td>
+                                <td><small>{{ ncr.created_at|date:"Y-m-d" }}</small></td>
+                                <td><small>{% if ncr.closed_at %}{{ ncr.closed_at|date:"Y-m-d" }}{% else %}-{% endif %}</small></td>
+                                <td>
+                                    <a href="{% url 'ncr:detail' ncr.pk %}" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="10" class="text-center py-4 text-muted">{% trans "No NCRs yet" %}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Row 6: Recent Activity -->
+<div class="row g-3 mb-4">
+    {% if "RECENT_ACTIVITY" in visible_widgets %}
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-3 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold mb-0"><i class="bi bi-activity"></i> {% trans "Recent Activity" %}</h6>
+                <a href="{% url 'settings:audit_log' %}" class="btn btn-sm btn-outline-secondary">{% trans "View All" %}</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for log in recent_logs %}
+                    <div class="list-group-item border-0 py-2">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <small>
+                                    <span class="badge {% if log.action == 'CREATE' %}bg-success{% elif log.action == 'UPDATE' %}bg-info{% elif log.action == 'STAGE_COMPLETE' %}bg-primary{% elif log.action == 'DELAY_ALERT' %}bg-danger{% elif log.action == 'EARLY_COMPLETION' %}bg-success{% else %}bg-secondary{% endif %} me-1">
+                                        {{ log.get_action_display }}
+                                    </span>
+                                    <strong>{{ log.user.username|default:'-' }}</strong>
+                                    {% if log.ncr %}
+                                    <a href="{% url 'ncr:detail' log.ncr.pk %}">{{ log.ncr.ncr_number }}</a>
+                                    {% endif %}
+                                </small>
+                                <div class="text-muted small mt-1">{{ log.description|truncatechars:60 }}</div>
+                            </div>
+                            <small class="text-muted text-nowrap ms-2">{{ log.created_at|date:"Y-m-d H:i" }}</small>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="list-group-item border-0 text-center py-3 text-muted">{% trans "No recent activity" %}</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    {% if "AUDIT_SUMMARY" in visible_widgets %}
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-3">
+                <h6 class="fw-bold mb-0"><i class="bi bi-pie-chart"></i> {% trans "Audit Summary" %}</h6>
+            </div>
+            <div class="card-body">
+                <div class="row g-2">
+                    <div class="col-4 text-center">
+                        <div class="display-6 fw-bold text-success">{{ audit_action_counts.CREATE|default:0 }}</div>
+                        <small class="text-muted">{% trans "Created" %}</small>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="display-6 fw-bold text-info">{{ audit_action_counts.UPDATE|default:0 }}</div>
+                        <small class="text-muted">{% trans "Updated" %}</small>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="display-6 fw-bold text-primary">{{ audit_action_counts.STAGE_COMPLETE|default:0 }}</div>
+                        <small class="text-muted">{% trans "Completed" %}</small>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="display-6 fw-bold text-danger">{{ audit_action_counts.DELAY_ALERT|default:0 }}</div>
+                        <small class="text-muted">{% trans "Delays" %}</small>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="display-6 fw-bold text-success">{{ audit_action_counts.EARLY_COMPLETION|default:0 }}</div>
+                        <small class="text-muted">{% trans "Early" %}</small>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="display-6 fw-bold text-secondary">{{ audit_action_counts.COMMENT|default:0 }}</div>
+                        <small class="text-muted">{% trans "Comments" %}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+{% if "BY_PRIORITY" in visible_widgets %}
+const priorityCtx = document.getElementById('priorityChart').getContext('2d');
+new Chart(priorityCtx, {
+    type: 'doughnut',
+    data: {
+        labels: [{% for p in priority_stats %}'{{ p.priority }}',{% endfor %}],
+        datasets: [{
+            data: [{% for p in priority_stats %}{{ p.count }},{% endfor %}],
+            backgroundColor: [{% for p in priority_stats %}'{{ p.color }}',{% endfor %}],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } }
+    }
+});
+{% endif %}
+{% if "BY_STATUS" in visible_widgets %}
+const statusCtx = document.getElementById('statusChart').getContext('2d');
+new Chart(statusCtx, {
+    type: 'bar',
+    data: {
+        labels: [{% for s in status_stats %}'{{ s.status }}',{% endfor %}],
+        datasets: [{
+            label: '{% trans "NCRs" %}',
+            data: [{% for s in status_stats %}{{ s.count }},{% endfor %}],
+            backgroundColor: ['#FFC107', '#0DCAF0', '#198754'],
+            borderRadius: 6
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+});
+{% endif %}
+{% if "MONTHLY_TREND" in visible_widgets %}
+const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+new Chart(monthlyCtx, {
+    type: 'line',
+    data: {
+        labels: [{% for m in monthly_ncrs %}'{{ m.month }}/{{ m.year }}',{% endfor %}],
+        datasets: [{
+            label: '{% trans "NCRs" %}',
+            data: [{% for m in monthly_ncrs %}{{ m.count }},{% endfor %}],
+            borderColor: '#0D6EFD',
+            backgroundColor: 'rgba(13, 110, 253, 0.1)',
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#0D6EFD',
+            pointRadius: 4
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+});
+{% endif %}
+{% if "STAGE_PERFORMANCE" in visible_widgets %}
+const stageCtx = document.getElementById('stageChart').getContext('2d');
+new Chart(stageCtx, {
+    type: 'bar',
+    data: {
+        labels: [{% for s in stages_performance %}'{% if LANGUAGE_CODE == 'ar' %}{{ s.stage__name_ar }}{% else %}{{ s.stage__name }}{% endif %}',{% endfor %}],
+        datasets: [{
+            label: '{% trans "Excellent" %}',
+            data: [{% for s in stages_performance %}{{ s.excellent }},{% endfor %}],
+            backgroundColor: '#198754',
+            borderRadius: 4
+        }, {
+            label: '{% trans "Good" %}',
+            data: [{% for s in stages_performance %}{{ s.good }},{% endfor %}],
+            backgroundColor: '#FFC107',
+            borderRadius: 4
+        }, {
+            label: '{% trans "Delayed" %}',
+            data: [{% for s in stages_performance %}{{ s.delayed }},{% endfor %}],
+            backgroundColor: '#DC3545',
+            borderRadius: 4
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'top', labels: { boxWidth: 12 } } },
+        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+});
+{% endif %}
+{% if "DELAY_BY_STAGE" in visible_widgets %}
+const delayCtx = document.getElementById('delayChart').getContext('2d');
+new Chart(delayCtx, {
+    type: 'bar',
+    data: {
+        labels: [{% for d in stage_delays %}'{% if LANGUAGE_CODE == 'ar' %}{{ d.stage__name_ar }}{% else %}{{ d.stage__name }}{% endif %}',{% endfor %}],
+        datasets: [{
+            label: '{% trans "Delay Days" %}',
+            data: [{% for d in stage_delays %}{{ d.total_delay }},{% endfor %}],
+            backgroundColor: '#DC3545',
+            borderRadius: 6
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+});
+{% endif %}
+</script>
+{% endblock %}
